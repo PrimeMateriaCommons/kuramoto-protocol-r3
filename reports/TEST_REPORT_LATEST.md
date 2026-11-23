@@ -1,7 +1,7 @@
 # Kuramoto Protocol R3 LexLean & PrismPM Verification Report
 
 **Status**: ✅ PASSED  
-**Execution Timestamp**: `2026-11-22T22:12:13.711661`  
+**Execution Timestamp**: `2026-11-22T22:15:18.899234`  
 **Target Directory**: [`/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean)  
 **Sibling Alias**: [`/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lean`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lean)  
 **Original Subsystem Source**: [`/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto)  
@@ -31,15 +31,15 @@
 
 | Suite ID | Test Name | Target / Command | Result | Duration |
 | :--- | :--- | :--- | :--- | :--- |
-| TS-01 | Toolchain Pin & Runtime Environment | `lean, lake, lexlean, prismpm` | ✅ PASS | 0.275s |
-| TS-02 | Lean Lake Host Build & Hygiene | `lake build` | ✅ PASS | 0.176s |
-| TS-03 | LexLean Lock Parity & Canonical Configuration | `lexlean lock --check` | ✅ PASS | 0.729s |
-| TS-04 | Semantic IR AST & Module Type Check | `lexlean check` | ✅ PASS | 1.021s |
-| TS-05 | Lean 4 Kernel Formal Verification & Attestation | `lexlean verify` | ✅ PASS | 28.706s |
+| TS-01 | Toolchain Pin & Runtime Environment | `lean, lake, lexlean, prismpm` | ✅ PASS | 0.261s |
+| TS-02 | Lean Lake Host Build & Hygiene | `lake build` | ✅ PASS | 0.168s |
+| TS-03 | LexLean Lock Parity & Canonical Configuration | `lexlean lock --check` | ✅ PASS | 0.775s |
+| TS-04 | Semantic IR AST & Module Type Check | `lexlean check` | ✅ PASS | 0.954s |
+| TS-05 | Lean 4 Kernel Formal Verification & Attestation | `lexlean verify` | ✅ PASS | 24.859s |
 | TS-06 | Formal Mathematical Invariants & Regime Matrix Audit | `All 28 Formal Invariants & Theorems across 5 Modules` | ✅ PASS | 0.001s |
 | TS-07 | Build & Attestation Artifact Audit | `.lexlean/ verified attestation storage` | ✅ PASS | 0.001s |
-| TS-08 | PrismPM Model Framework Compilation & Production Release | `prismpm check && prismpm build` | ✅ PASS | 6.937s |
-| TS-09 | Kuramoto High-Oscillator & Multi-Delay Invariant Stress-Test & Scaling Benchmark | `kuramoto_ensemble.py & benchmark_kuramoto_scaling.py` | ✅ PASS | 8.196s |
+| TS-08 | PrismPM Model Framework Compilation & Production Release | `prismpm check && prismpm build` | ✅ PASS | 6.356s |
+| TS-09 | Kuramoto High-Oscillator & Multi-Delay Invariant Stress-Test & Scaling Benchmark | `kuramoto_ensemble.py & benchmark_kuramoto_scaling.py` | ✅ PASS | 7.557s |
 
 ---
 
@@ -74,12 +74,12 @@
 
 | Sub-Suite | Target Property | Invariant | Verdict | Duration |
 | :--- | :--- | :--- | :---: | :---: |
-| `SUITE-S1` | High-Oscillator Multi-Delay Dimensionless Rescaling Invariance | `INV-026a` | ✅ PASS | `3.159s` |
+| `SUITE-S1` | High-Oscillator Multi-Delay Dimensionless Rescaling Invariance | `INV-026a` | ✅ PASS | `2.872s` |
 | `SUITE-S2` | Asymptotic Order Parameter Scaling (Rayleigh Decoupled Baseline) | `INV-026b` | ✅ PASS | `0.006s` |
-| `SUITE-S3` | Multi-Delay Transition & Bifurcation / Incoherence Collapse | `INV-026c` | ✅ PASS | `0.285s` |
-| `SUITE-S4` | Second-Order Heun DDE Convergence in Multi-Delay Network | `INV-026c` | ✅ PASS | `0.037s` |
-| `SUITE-S5` | Phase Velocity & Energy Dissipation Boundedness Invariant | `INV-026d` | ✅ PASS | `0.142s` |
-| `SUITE-S6` | Throughput & Scaling Benchmarks (N=2 to 500) | `BENCH-026` | ✅ PASS | `4.569s` |
+| `SUITE-S3` | Multi-Delay Transition & Bifurcation / Incoherence Collapse | `INV-026c` | ✅ PASS | `0.240s` |
+| `SUITE-S4` | Second-Order Heun DDE Convergence in Multi-Delay Network | `INV-026c` | ✅ PASS | `0.033s` |
+| `SUITE-S5` | Phase Velocity & Energy Dissipation Boundedness Invariant | `INV-026d` | ✅ PASS | `0.120s` |
+| `SUITE-S6` | Throughput & Scaling Benchmarks (N=2 to 500) | `BENCH-026` | ✅ PASS | `4.287s` |
 
 > [!NOTE]
 > High-oscillator scaling benchmarks demonstrate that dimensionless Lie group symmetries hold to machine precision across $N \le 250$ heterogeneous multi-delay topologies, with asymptotic uncoupled order parameter adhering to the $\sqrt{\pi / 4N}$ Rayleigh envelope.
