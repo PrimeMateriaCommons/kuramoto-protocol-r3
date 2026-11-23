@@ -1,6 +1,6 @@
 {
-  "timestamp": "20261122T221518",
-  "iso_time": "2026-11-22T22:15:18.899234",
+  "timestamp": "20261122T223653",
+  "iso_time": "2026-11-22T22:36:53.131680",
   "target_directory": "/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean",
   "toolchain": {
     "pinned_toolchain": "leanprover/lean4:v4.32.2",
@@ -17,27 +17,27 @@
   "lake_build": {
     "status": true,
     "stdout": "Build completed successfully (3 jobs).",
-    "duration": 0.16784010699484497
+    "duration": 0.16881602200010093
   },
   "lexlean": {
     "lock_check": {
       "status": true,
       "stdout": "lexlean.lock is current",
-      "duration": 0.7748980719989049
+      "duration": 0.7834159979975084
     },
     "check": {
       "status": true,
       "stdout": "checked 8 modules (source 9c776c03e1dc91a64650ae75c5017cd689f8e81c969457add3477706103af366, semantic 8f0e992c313df3c2dd9b3f77f47c1c01f45bec6d569a577d10c32a35c8418053)",
       "source_hash": "9c776c03e1dc91a64650ae75c5017cd689f8e81c969457add3477706103af366",
       "semantic_hash": "8f0e992c313df3c2dd9b3f77f47c1c01f45bec6d569a577d10c32a35c8418053",
-      "duration": 0.954330188993481
+      "duration": 0.7300650690012844
     },
     "verify": {
       "status": true,
       "stdout": "verified 8 modules; attestation 550afa58c8e9ed4025d853106dc28cefe45c4062e80a735d3e4a74e02f515ba9",
       "modules_verified": 8,
       "attestation": "550afa58c8e9ed4025d853106dc28cefe45c4062e80a735d3e4a74e02f515ba9",
-      "duration": 24.85855415399419
+      "duration": 22.951709037995897
     }
   },
   "prismpm": {
@@ -46,7 +46,7 @@
     "check_stdout": "check passed (semantic ID: 8f0e992c313df3c2dd9b3f77f47c1c01f45bec6d569a577d10c32a35c8418053)",
     "build_stdout": "build published: ef8d8b4fcea47e3c79815c65fda52e00b3026898b4beedc55e5fd50b72d659a1",
     "production_path": "/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/production/build/ef8d8b4fcea47e3c79815c65fda52e00b3026898b4beedc55e5fd50b72d659a1",
-    "duration": 6.356154445995344
+    "duration": 6.117671533000248
   },
   "formal_audit": {
     "total_theorems": 28,
@@ -88,42 +88,42 @@
       "name": "Toolchain Pin & Runtime Environment",
       "target": "lean, lake, lexlean, prismpm",
       "status": "PASS",
-      "duration": 0.2611920759882196
+      "duration": 0.29583554200507933
     },
     {
       "id": "TS-02",
       "name": "Lean Lake Host Build & Hygiene",
       "target": "lake build",
       "status": "PASS",
-      "duration": 0.16784010699484497
+      "duration": 0.16881602200010093
     },
     {
       "id": "TS-03",
       "name": "LexLean Lock Parity & Canonical Configuration",
       "target": "lexlean lock --check",
       "status": "PASS",
-      "duration": 0.7748980719989049
+      "duration": 0.7834159979975084
     },
     {
       "id": "TS-04",
       "name": "Semantic IR AST & Module Type Check",
       "target": "lexlean check",
       "status": "PASS",
-      "duration": 0.954330188993481
+      "duration": 0.7300650690012844
     },
     {
       "id": "TS-05",
       "name": "Lean 4 Kernel Formal Verification & Attestation",
       "target": "lexlean verify",
       "status": "PASS",
-      "duration": 24.85855415399419
+      "duration": 22.951709037995897
     },
     {
       "id": "TS-06",
       "name": "Formal Mathematical Invariants & Regime Matrix Audit",
       "target": "All 28 Formal Invariants & Theorems across 5 Modules",
       "status": "PASS",
-      "duration": 0.0006545849973917939
+      "duration": 0.0006615380043513142
     },
     {
       "id": "TS-07",
@@ -137,14 +137,14 @@
       "name": "PrismPM Model Framework Compilation & Production Release",
       "target": "prismpm check && prismpm build",
       "status": "PASS",
-      "duration": 6.356154445995344
+      "duration": 6.117671533000248
     },
     {
       "id": "TS-09",
       "name": "Kuramoto High-Oscillator & Multi-Delay Invariant Stress-Test & Scaling Benchmark",
       "target": "kuramoto_ensemble.py & benchmark_kuramoto_scaling.py",
       "status": "PASS",
-      "duration": 7.557062958003371
+      "duration": 7.714933966002718
     }
   ],
   "summary": {
@@ -155,7 +155,7 @@
   },
   "scaling_benchmark": {
     "status": true,
-    "duration": 7.557062958003371,
+    "duration": 7.714933966002718,
     "suites": [
       {
         "suite_id": "SUITE-S1",
@@ -163,7 +163,7 @@
         "invariant": "INV-026a",
         "status": true,
         "errors": [],
-        "duration": 2.8721628700004658,
+        "duration": 2.868672074000642,
         "evaluations": [
           {
             "N": 10,
@@ -201,7 +201,7 @@
         "invariant": "INV-026b",
         "status": true,
         "errors": [],
-        "duration": 0.006064392000553198,
+        "duration": 0.006323601999611128,
         "scaling_exponent_fitted": -0.4909414835230589,
         "scaling_exponent_theory": -0.5,
         "evaluations": [
@@ -262,7 +262,7 @@
         "invariant": "INV-026c",
         "status": true,
         "errors": [],
-        "duration": 0.23981668800115585,
+        "duration": 0.2298702360058087,
         "R_sync_pi_0_10": 0.9974668737012216,
         "R_collapse_pi_0_50": 0.31335038754585764,
         "delta_R_drop": 0.6841164861553639
@@ -273,7 +273,7 @@
         "invariant": "INV-026c",
         "status": true,
         "errors": [],
-        "duration": 0.03271241800393909,
+        "duration": 0.034904531996289734,
         "err_dt0_dt1": 4.5369501999736883e-07,
         "err_dt1_dt2": 1.1336796945649041e-07,
         "convergence_ratio": 4.001968299974648,
@@ -285,7 +285,7 @@
         "invariant": "INV-026d",
         "status": true,
         "errors": [],
-        "duration": 0.11955300199770136,
+        "duration": 0.12177980200067395,
         "theoretical_velocity_ceiling": 18.635578674390096,
         "max_observed_velocity": 15.925111769472977,
         "headroom_pct": 14.544581374561622
@@ -296,46 +296,46 @@
         "invariant": "BENCH-026",
         "status": true,
         "errors": [],
-        "duration": 4.286753587999556,
+        "duration": 4.453383719999692,
         "benchmarks": [
           {
             "N": 2,
             "steps": 1000,
-            "wall_seconds": 0.03431006200116826,
-            "timesteps_per_second": 29145.96889874317,
-            "oscillator_steps_per_second": 58291.93779748634,
+            "wall_seconds": 0.03565656800492434,
+            "timesteps_per_second": 28045.32393195821,
+            "oscillator_steps_per_second": 56090.64786391642,
             "memory_kb": 0.40625
           },
           {
             "N": 10,
             "steps": 1000,
-            "wall_seconds": 0.041041345000849105,
-            "timesteps_per_second": 24365.673200508194,
-            "oscillator_steps_per_second": 243656.73200508195,
+            "wall_seconds": 0.03968357299891068,
+            "timesteps_per_second": 25199.343819858415,
+            "oscillator_steps_per_second": 251993.43819858413,
             "memory_kb": 3.28125
           },
           {
             "N": 50,
             "steps": 1000,
-            "wall_seconds": 0.11511928500112845,
-            "timesteps_per_second": 8686.641860138356,
-            "oscillator_steps_per_second": 434332.0930069178,
+            "wall_seconds": 0.11926952400244772,
+            "timesteps_per_second": 8384.371517903244,
+            "oscillator_steps_per_second": 419218.5758951622,
             "memory_kb": 47.65625
           },
           {
             "N": 100,
             "steps": 1000,
-            "wall_seconds": 0.33891214599861996,
-            "timesteps_per_second": 2950.617178541816,
-            "oscillator_steps_per_second": 295061.7178541816,
+            "wall_seconds": 0.33823524200124666,
+            "timesteps_per_second": 2956.5221946810448,
+            "oscillator_steps_per_second": 295652.2194681045,
             "memory_kb": 173.4375
           },
           {
             "N": 250,
             "steps": 1000,
-            "wall_seconds": 3.7525118269986706,
-            "timesteps_per_second": 266.4881674203326,
-            "oscillator_steps_per_second": 66622.04185508315,
+            "wall_seconds": 3.915426490995742,
+            "timesteps_per_second": 255.4000189506016,
+            "oscillator_steps_per_second": 63850.0047376504,
             "memory_kb": 1019.53125
           }
         ]
