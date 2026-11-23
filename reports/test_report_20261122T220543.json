@@ -1,0 +1,345 @@
+{
+  "timestamp": "20261122T220543",
+  "iso_time": "2026-11-22T22:05:43.908488",
+  "target_directory": "/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean",
+  "toolchain": {
+    "pinned_toolchain": "leanprover/lean4:v4.32.2",
+    "lean_version": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "lake_version": "Lake version 5.0.0-src+f3b06c7 (Lean version 4.32.2)",
+    "lexlean_info": {
+      "lexlean": "0.4.3",
+      "language": "1.0",
+      "compiler-semantics": "4bd46ef62ba56a77cb3c6453346671a809ccd665fc1f5334e4b1b9dce01f3245",
+      "lean-toolchain": "leanprover/lean4:v4.32.2"
+    },
+    "prismpm_version": "prismpm 0.5.0"
+  },
+  "lake_build": {
+    "status": true,
+    "stdout": "Build completed successfully (3 jobs).",
+    "duration": 0.18697830000019167
+  },
+  "lexlean": {
+    "lock_check": {
+      "status": true,
+      "stdout": "lexlean.lock is current",
+      "duration": 0.8144853859994328
+    },
+    "check": {
+      "status": true,
+      "stdout": "checked 8 modules (source 9c776c03e1dc91a64650ae75c5017cd689f8e81c969457add3477706103af366, semantic 8f0e992c313df3c2dd9b3f77f47c1c01f45bec6d569a577d10c32a35c8418053)",
+      "source_hash": "9c776c03e1dc91a64650ae75c5017cd689f8e81c969457add3477706103af366",
+      "semantic_hash": "8f0e992c313df3c2dd9b3f77f47c1c01f45bec6d569a577d10c32a35c8418053",
+      "duration": 0.7806386299998849
+    },
+    "verify": {
+      "status": true,
+      "stdout": "verified 8 modules; attestation 550afa58c8e9ed4025d853106dc28cefe45c4062e80a735d3e4a74e02f515ba9",
+      "modules_verified": 8,
+      "attestation": "550afa58c8e9ed4025d853106dc28cefe45c4062e80a735d3e4a74e02f515ba9",
+      "duration": 24.900376325000252
+    }
+  },
+  "prismpm": {
+    "status": true,
+    "published_hash": "ef8d8b4fcea47e3c79815c65fda52e00b3026898b4beedc55e5fd50b72d659a1",
+    "check_stdout": "check passed (semantic ID: 8f0e992c313df3c2dd9b3f77f47c1c01f45bec6d569a577d10c32a35c8418053)",
+    "build_stdout": "build published: ef8d8b4fcea47e3c79815c65fda52e00b3026898b4beedc55e5fd50b72d659a1",
+    "production_path": "/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/production/build/ef8d8b4fcea47e3c79815c65fda52e00b3026898b4beedc55e5fd50b72d659a1",
+    "duration": 6.4741262269963045
+  },
+  "formal_audit": {
+    "total_theorems": 28,
+    "expected_theorems": 28,
+    "theorems": [
+      "collapse_threshold_is_out_of_phase",
+      "critical_delay_bracket_ordered",
+      "detuning_nominal",
+      "detuning_normalized_nominal",
+      "fixed_ratio_theta_over_pi",
+      "grid_step_1_to_2_compliant",
+      "grid_step_2_to_3_compliant",
+      "grid_step_3_to_4_compliant",
+      "grid_step_4_to_5_compliant",
+      "grid_step_5_to_6_compliant",
+      "grid_step_6_to_7_compliant",
+      "grid_step_7_to_8_compliant",
+      "h3_collapse_valid_at_arm",
+      "h3_no_collapse_at_locked",
+      "intermediate_order_is_intermediate",
+      "kuramoto_h3_decision_consistency",
+      "kuramoto_hypothesis_bracket_coherent",
+      "kuramoto_integration_sound",
+      "mde_gate_passes_for_pilot_variance",
+      "mean_frequency_nominal",
+      "paired_resolvability_passes_for_observed_delta",
+      "parameters_point1_quantized",
+      "pi_point1_value",
+      "pi_point2_value",
+      "pi_point3_value",
+      "theta_point1_value",
+      "theta_point2_value",
+      "zero_delay_order_is_in_phase"
+    ]
+  },
+  "suites": [
+    {
+      "id": "TS-01",
+      "name": "Toolchain Pin & Runtime Environment",
+      "target": "lean, lake, lexlean, prismpm",
+      "status": "PASS",
+      "duration": 0.30898500400508055
+    },
+    {
+      "id": "TS-02",
+      "name": "Lean Lake Host Build & Hygiene",
+      "target": "lake build",
+      "status": "PASS",
+      "duration": 0.18697830000019167
+    },
+    {
+      "id": "TS-03",
+      "name": "LexLean Lock Parity & Canonical Configuration",
+      "target": "lexlean lock --check",
+      "status": "PASS",
+      "duration": 0.8144853859994328
+    },
+    {
+      "id": "TS-04",
+      "name": "Semantic IR AST & Module Type Check",
+      "target": "lexlean check",
+      "status": "PASS",
+      "duration": 0.7806386299998849
+    },
+    {
+      "id": "TS-05",
+      "name": "Lean 4 Kernel Formal Verification & Attestation",
+      "target": "lexlean verify",
+      "status": "PASS",
+      "duration": 24.900376325000252
+    },
+    {
+      "id": "TS-06",
+      "name": "Formal Mathematical Invariants & Regime Matrix Audit",
+      "target": "All 28 Formal Invariants & Theorems across 5 Modules",
+      "status": "PASS",
+      "duration": 0.0006928509974386543
+    },
+    {
+      "id": "TS-07",
+      "name": "Build & Attestation Artifact Audit",
+      "target": ".lexlean/ verified attestation storage",
+      "status": "PASS",
+      "duration": 0.001
+    },
+    {
+      "id": "TS-08",
+      "name": "PrismPM Model Framework Compilation & Production Release",
+      "target": "prismpm check && prismpm build",
+      "status": "PASS",
+      "duration": 6.4741262269963045
+    },
+    {
+      "id": "TS-09",
+      "name": "Kuramoto High-Oscillator & Multi-Delay Invariant Stress-Test & Scaling Benchmark",
+      "target": "kuramoto_ensemble.py & benchmark_kuramoto_scaling.py",
+      "status": "PASS",
+      "duration": 7.273237530018378
+    }
+  ],
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "scaling_benchmark": {
+    "status": true,
+    "duration": 7.273237530018378,
+    "suites": [
+      {
+        "suite_id": "SUITE-S1",
+        "name": "High-Oscillator Multi-Delay Dimensionless Rescaling Invariance",
+        "invariant": "INV-026a",
+        "status": true,
+        "errors": [],
+        "duration": 2.977161426002567,
+        "evaluations": [
+          {
+            "N": 10,
+            "alpha": 2.0,
+            "steps": 300,
+            "max_divergence": 0.0,
+            "status": true
+          },
+          {
+            "N": 50,
+            "alpha": 2.5,
+            "steps": 300,
+            "max_divergence": 6.245004513516506e-17,
+            "status": true
+          },
+          {
+            "N": 100,
+            "alpha": 1.5,
+            "steps": 250,
+            "max_divergence": 1.3877787807814457e-16,
+            "status": true
+          },
+          {
+            "N": 250,
+            "alpha": 2.0,
+            "steps": 150,
+            "max_divergence": 0.0,
+            "status": true
+          }
+        ]
+      },
+      {
+        "suite_id": "SUITE-S2",
+        "name": "Asymptotic Order Parameter Scaling (Rayleigh Decoupled Baseline)",
+        "invariant": "INV-026b",
+        "status": true,
+        "errors": [],
+        "duration": 0.005237406003288925,
+        "scaling_exponent_fitted": -0.4909414835230589,
+        "scaling_exponent_theory": -0.5,
+        "evaluations": [
+          {
+            "N": 2,
+            "empirical_mean_R": 0.5993457612921727,
+            "theoretical_R": 0.6266570686577501,
+            "relative_error": 0.04358254096467159,
+            "status": true
+          },
+          {
+            "N": 10,
+            "empirical_mean_R": 0.27484628848362197,
+            "theoretical_R": 0.28024956081989644,
+            "relative_error": 0.019280216962576806,
+            "status": true
+          },
+          {
+            "N": 50,
+            "empirical_mean_R": 0.10536464081529393,
+            "theoretical_R": 0.12533141373155002,
+            "relative_error": 0.1593117983893754,
+            "status": true
+          },
+          {
+            "N": 100,
+            "empirical_mean_R": 0.08310145754367718,
+            "theoretical_R": 0.0886226925452758,
+            "relative_error": 0.062300465524424455,
+            "status": true
+          },
+          {
+            "N": 250,
+            "empirical_mean_R": 0.05918503219062118,
+            "theoretical_R": 0.05604991216397929,
+            "relative_error": 0.05593443246565311,
+            "status": true
+          },
+          {
+            "N": 500,
+            "empirical_mean_R": 0.0419373683216159,
+            "theoretical_R": 0.03963327297606011,
+            "relative_error": 0.058135379002070955,
+            "status": true
+          },
+          {
+            "N": 1000,
+            "empirical_mean_R": 0.026362103820209298,
+            "theoretical_R": 0.028024956081989644,
+            "relative_error": 0.059334696436829946,
+            "status": true
+          }
+        ]
+      },
+      {
+        "suite_id": "SUITE-S3",
+        "name": "Multi-Delay Transition & Bifurcation / Incoherence Collapse",
+        "invariant": "INV-026c",
+        "status": true,
+        "errors": [],
+        "duration": 0.22377208900434198,
+        "R_sync_pi_0_10": 0.9974668737012216,
+        "R_collapse_pi_0_50": 0.31335038754585764,
+        "delta_R_drop": 0.6841164861553639
+      },
+      {
+        "suite_id": "SUITE-S4",
+        "name": "Second-Order Heun DDE Convergence in Multi-Delay Network",
+        "invariant": "INV-026c",
+        "status": true,
+        "errors": [],
+        "duration": 0.03221159600070678,
+        "err_dt0_dt1": 4.5369501999736883e-07,
+        "err_dt1_dt2": 1.1336796945649041e-07,
+        "convergence_ratio": 4.001968299974648,
+        "empirical_order": 2.0007097395448783
+      },
+      {
+        "suite_id": "SUITE-S5",
+        "name": "Phase Velocity & Energy Dissipation Boundedness Invariant",
+        "invariant": "INV-026d",
+        "status": true,
+        "errors": [],
+        "duration": 0.114575297004194,
+        "theoretical_velocity_ceiling": 18.635578674390096,
+        "max_observed_velocity": 15.925111769472977,
+        "headroom_pct": 14.544581374561622
+      },
+      {
+        "suite_id": "SUITE-S6",
+        "name": "Throughput & Scaling Benchmarks (N=2 to 500)",
+        "invariant": "BENCH-026",
+        "status": true,
+        "errors": [],
+        "duration": 3.9202797160032787,
+        "benchmarks": [
+          {
+            "N": 2,
+            "steps": 1000,
+            "wall_seconds": 0.03380059199844254,
+            "timesteps_per_second": 29585.280637868054,
+            "oscillator_steps_per_second": 59170.56127573611,
+            "memory_kb": 0.40625
+          },
+          {
+            "N": 10,
+            "steps": 1000,
+            "wall_seconds": 0.0379863159978413,
+            "timesteps_per_second": 26325.269343224238,
+            "oscillator_steps_per_second": 263252.6934322424,
+            "memory_kb": 3.28125
+          },
+          {
+            "N": 50,
+            "steps": 1000,
+            "wall_seconds": 0.11337721299787518,
+            "timesteps_per_second": 8820.114497070423,
+            "oscillator_steps_per_second": 441005.72485352115,
+            "memory_kb": 47.65625
+          },
+          {
+            "N": 100,
+            "steps": 1000,
+            "wall_seconds": 0.3248462470000959,
+            "timesteps_per_second": 3078.379415599974,
+            "oscillator_steps_per_second": 307837.9415599974,
+            "memory_kb": 173.4375
+          },
+          {
+            "N": 250,
+            "steps": 1000,
+            "wall_seconds": 3.405670434003696,
+            "timesteps_per_second": 293.627941804223,
+            "oscillator_steps_per_second": 73406.98545105575,
+            "memory_kb": 1019.53125
+          }
+        ]
+      }
+    ]
+  }
+}

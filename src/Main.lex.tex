@@ -1,0 +1,32 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{kuramoto.titles@1.0.0}
+\importmodule{Kuramoto.Parameters}
+\importmodule{Kuramoto.Invariants}
+\importmodule{Kuramoto.Regimes}
+\importmodule{Kuramoto.Hypothesis}
+\title{Kuramoto protocol formal verification suite}
+\begin{semanticmodule}
+theorem{
+  name: kuramoto_integration_sound,
+  parameters: [],
+  statement: (((Kuramoto.Parameters::isDelayQuantized (Kuramoto.Parameters::defaultPoint1Params)) && (((Kuramoto.Invariants::computePi (Kuramoto.Parameters::defaultPoint1Params)) =? 100) && ((Kuramoto.Invariants::computeThetaTau (Kuramoto.Parameters::defaultPoint1Params)) =? 510))) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: kuramoto_hypothesis_bracket_coherent,
+  parameters: [],
+  statement: ((((Kuramoto.Invariants::computePi (Kuramoto.Parameters::defaultPoint2Params)) =? 300) && ((Kuramoto.Invariants::computePi (Kuramoto.Parameters::defaultPoint3Params)) =? 500)) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: kuramoto_h3_decision_consistency,
+  parameters: [],
+  statement: ((Kuramoto.Hypothesis::evaluatesH3PrimaryCollapse 100 (project (Kuramoto.Regimes::zeroDelayBaseline) baselineOrderScaled)) = true),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

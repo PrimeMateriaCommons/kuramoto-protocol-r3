@@ -1,0 +1,78 @@
+\begin{lexlean}{Kuramoto.Invariants}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{kuramoto.titles@1.0.0}
+\importmodule{Kuramoto.Parameters}
+\title{Kuramoto dimensionless invariants}
+\begin{semanticmodule}
+definition{
+  name: computePi,
+  parameters: [p : Kuramoto.Parameters::KuramotoParameters],
+  result: Nat,
+  body: (prim quotient (prim multiply (project p couplingK) (project p delayTauMs) : Nat) 1000 0 : Nat)
+}
+
+definition{
+  name: computeThetaTau,
+  parameters: [p : Kuramoto.Parameters::KuramotoParameters],
+  result: Nat,
+  body: (prim quotient (prim multiply (Kuramoto.Parameters::meanFrequency p) (project p delayTauMs) : Nat) 1000 0 : Nat)
+}
+
+definition{
+  name: computeNormalizedDetuning,
+  parameters: [p : Kuramoto.Parameters::KuramotoParameters],
+  result: Nat,
+  body: (prim quotient (prim multiply 1000 (Kuramoto.Parameters::frequencyDetuning p) : Nat) (project p couplingK) 0 : Nat)
+}
+
+theorem{
+  name: pi_point1_value,
+  parameters: [],
+  statement: ((computePi (Kuramoto.Parameters::defaultPoint1Params)) = 100),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: pi_point2_value,
+  parameters: [],
+  statement: ((computePi (Kuramoto.Parameters::defaultPoint2Params)) = 300),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: pi_point3_value,
+  parameters: [],
+  statement: ((computePi (Kuramoto.Parameters::defaultPoint3Params)) = 500),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: theta_point1_value,
+  parameters: [],
+  statement: ((computeThetaTau (Kuramoto.Parameters::defaultPoint1Params)) = 510),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: theta_point2_value,
+  parameters: [],
+  statement: ((computeThetaTau (Kuramoto.Parameters::defaultPoint2Params)) = 1530),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: detuning_normalized_nominal,
+  parameters: [],
+  statement: ((computeNormalizedDetuning (Kuramoto.Parameters::defaultPoint1Params)) = 200),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: fixed_ratio_theta_over_pi,
+  parameters: [],
+  statement: ((prim multiply 10 (computeThetaTau (Kuramoto.Parameters::defaultPoint1Params)) : Nat) = (prim multiply 51 (computePi (Kuramoto.Parameters::defaultPoint1Params)) : Nat)),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,36 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"r": "f239ac407948c63d.ir",
+  "o":
+  ["c3a0cc06eb47fc60.olean",
+   "158ea6a9b227690e.olean.server",
+   "a49bfb6b0cf06f60.olean.private"],
+  "m": true,
+  "i": "8ed408f6d30afdb2.ilean",
+  "c": "9ab0caba9934823b.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/.lake/build/lib/lean /home/multiplic/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/KuramotoHost.lean -o /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/.lake/build/lib/lean/KuramotoHost.olean -i /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/.lake/build/lib/lean/KuramotoHost.ilean -c /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/.lake/build/ir/KuramotoHost.c --setup /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/.lake/build/ir/KuramotoHost.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["KuramotoHost:deps",
+   [["deps",
+     [["kuramoto_lexlean_host/KuramotoHost:extraDep",
+       [["@kuramoto_lexlean_host:extraDep", "00000000000006bb"]]],
+      ["imports", "00000000000006bb"]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.32.2, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+   "7508232886a2752a"],
+  ["/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/KuramotoHost.lean",
+   "a6272d12b75e71fb"],
+  ["options", "00000000000006bb"],
+  ["isModule: true", "760fcc16989f4b9b"],
+  ["Module.name: KuramotoHost", "3c88dd9c857fd9f4"],
+  ["Package.id?: (some kuramoto_lexlean_host)", "2fc81f063b2038d0"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "4b753d51d7b3848a"}

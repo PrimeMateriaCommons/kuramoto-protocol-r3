@@ -1,0 +1,84 @@
+\begin{lexlean}{Kuramoto.Parameters}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{kuramoto.titles@1.0.0}
+\title{Kuramoto oscillator parameters}
+\begin{semanticmodule}
+structure{
+  name: KuramotoParameters,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: omega1, type: Nat},
+    {name: omega2, type: Nat},
+    {name: couplingK, type: Nat},
+    {name: delayTauMs, type: Nat},
+    {name: noiseSigmaScaled, type: Nat},
+    {name: stepDtMs, type: Nat}
+  ]
+}
+
+definition{
+  name: defaultPoint1Params,
+  parameters: [],
+  result: KuramotoParameters,
+  body: (record KuramotoParameters {omega1 := 10000, omega2 := 10400, couplingK := 2000, delayTauMs := 50, noiseSigmaScaled := 50, stepDtMs := 1})
+}
+
+definition{
+  name: defaultPoint2Params,
+  parameters: [],
+  result: KuramotoParameters,
+  body: (record KuramotoParameters {omega1 := 10000, omega2 := 10400, couplingK := 2000, delayTauMs := 150, noiseSigmaScaled := 50, stepDtMs := 1})
+}
+
+definition{
+  name: defaultPoint3Params,
+  parameters: [],
+  result: KuramotoParameters,
+  body: (record KuramotoParameters {omega1 := 10000, omega2 := 10400, couplingK := 2000, delayTauMs := 250, noiseSigmaScaled := 50, stepDtMs := 1})
+}
+
+definition{
+  name: meanFrequency,
+  parameters: [p : KuramotoParameters],
+  result: Nat,
+  body: (prim quotient ((project p omega1) + (project p omega2)) 2 0 : Nat)
+}
+
+definition{
+  name: frequencyDetuning,
+  parameters: [p : KuramotoParameters],
+  result: Nat,
+  body: (prim subtract (project p omega2) (project p omega1) : Nat)
+}
+
+definition{
+  name: isDelayQuantized,
+  parameters: [p : KuramotoParameters],
+  result: Bool,
+  body: ((prim remainder (project p delayTauMs) (project p stepDtMs) 0 : Nat) =? 0)
+}
+
+theorem{
+  name: parameters_point1_quantized,
+  parameters: [],
+  statement: ((isDelayQuantized (defaultPoint1Params)) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: mean_frequency_nominal,
+  parameters: [],
+  statement: ((meanFrequency (defaultPoint1Params)) = 10200),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: detuning_nominal,
+  parameters: [],
+  statement: ((frequencyDetuning (defaultPoint1Params)) = 400),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

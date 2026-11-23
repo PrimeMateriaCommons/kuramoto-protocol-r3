@@ -1,0 +1,81 @@
+\begin{lexlean}{Kuramoto.Regimes}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{kuramoto.titles@1.0.0}
+\title{Kuramoto dynamical regimes and phase order}
+\begin{semanticmodule}
+inductive{
+  name: PhaseRegime,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: inPhaseLocked, fields: []},
+    {name: intermediateState, fields: []},
+    {name: outOfPhaseCollapse, fields: []}
+  ]
+}
+
+inductive{
+  name: ControlArm,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: zeroDelayControl, fields: []},
+    {name: decoupledControl, fields: []},
+    {name: delayedKuramotoArm, fields: []}
+  ]
+}
+
+structure{
+  name: StationaryOrderBaseline,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: arm, type: ControlArm},
+    {name: baselineOrderScaled, type: Nat}
+  ]
+}
+
+definition{
+  name: zeroDelayBaseline,
+  parameters: [],
+  result: StationaryOrderBaseline,
+  body: (record StationaryOrderBaseline {arm := (ctor ControlArm.zeroDelayControl), baselineOrderScaled := 995})
+}
+
+definition{
+  name: decoupledBaseline,
+  parameters: [],
+  result: StationaryOrderBaseline,
+  body: (record StationaryOrderBaseline {arm := (ctor ControlArm.decoupledControl), baselineOrderScaled := 637})
+}
+
+definition{
+  name: classifyOrderParameter,
+  parameters: [rScaled : Nat],
+  result: PhaseRegime,
+  body: (if (850 <=? rScaled) then (ctor PhaseRegime.inPhaseLocked) else (if (rScaled <=? 150) then (ctor PhaseRegime.outOfPhaseCollapse) else (ctor PhaseRegime.intermediateState)))
+}
+
+theorem{
+  name: zero_delay_order_is_in_phase,
+  parameters: [],
+  statement: ((classifyOrderParameter 995) = (ctor PhaseRegime.inPhaseLocked)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: collapse_threshold_is_out_of_phase,
+  parameters: [],
+  statement: ((classifyOrderParameter 150) = (ctor PhaseRegime.outOfPhaseCollapse)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: intermediate_order_is_intermediate,
+  parameters: [],
+  statement: ((classifyOrderParameter 500) = (ctor PhaseRegime.intermediateState)),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{PhaseRegime}}
+\noindent Kind: \texttt{inductive}.\par
+\noindent Constructor \texttt{inPhaseLocked}: \texttt{()}.\par
+\noindent Constructor \texttt{intermediateState}: \texttt{()}.\par
+\noindent Constructor \texttt{outOfPhaseCollapse}: \texttt{()}.\par
+\subsection*{\texttt{ControlArm}}
+\noindent Kind: \texttt{inductive}.\par
+\noindent Constructor \texttt{zeroDelayControl}: \texttt{()}.\par
+\noindent Constructor \texttt{decoupledControl}: \texttt{()}.\par
+\noindent Constructor \texttt{delayedKuramotoArm}: \texttt{()}.\par
+\subsection*{\texttt{StationaryOrderBaseline}}
+\noindent Kind: \texttt{structure}.\par
+\noindent Field \texttt{arm}: \texttt{ControlArm}.\par
+\noindent Field \texttt{baselineOrderScaled}: \texttt{Nat}.\par
+\subsection*{\texttt{zeroDelayBaseline}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{StationaryOrderBaseline}.\par
+\noindent Definition: \texttt{(\{ arm := ControlArm.zeroDelayControl, baselineOrderScaled := 995 \} : StationaryOrderBaseline)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{decoupledBaseline}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{StationaryOrderBaseline}.\par
+\noindent Definition: \texttt{(\{ arm := ControlArm.decoupledControl, baselineOrderScaled := 637 \} : StationaryOrderBaseline)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{classifyOrderParameter}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(rScaled : Nat)}.\par
+\noindent Type: \texttt{PhaseRegime}.\par
+\noindent Definition: \texttt{(if (Nat.ble (850) (rScaled)) then PhaseRegime.inPhaseLocked else (if (Nat.ble (rScaled) (150)) then PhaseRegime.outOfPhaseCollapse else PhaseRegime.intermediateState))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{zero\_delay\_order\_is\_in\_phase}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(classifyOrderParameter (995) = PhaseRegime.inPhaseLocked)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{collapse\_threshold\_is\_out\_of\_phase}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(classifyOrderParameter (150) = PhaseRegime.outOfPhaseCollapse)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{intermediate\_order\_is\_intermediate}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(classifyOrderParameter (500) = PhaseRegime.intermediateState)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

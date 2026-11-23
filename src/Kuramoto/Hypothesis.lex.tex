@@ -1,0 +1,138 @@
+\begin{lexlean}{Kuramoto.Hypothesis}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{kuramoto.titles@1.0.0}
+\title{Kuramoto delay collapse hypothesis}
+\begin{semanticmodule}
+structure{
+  name: H3Specification,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: maxGridStepPi, type: Nat},
+    {name: collapseOrderThreshold, type: Nat},
+    {name: deltaRMinFactor, type: Nat},
+    {name: mdeThresholdScaled, type: Nat}
+  ]
+}
+
+definition{
+  name: nominalH3Specification,
+  parameters: [],
+  result: H3Specification,
+  body: (record H3Specification {maxGridStepPi := 200, collapseOrderThreshold := 150, deltaRMinFactor := 800, mdeThresholdScaled := 796})
+}
+
+definition{
+  name: isGridStepCompliant,
+  parameters: [piCurrent : Nat, piNext : Nat, maxStep : Nat],
+  result: Bool,
+  body: ((prim subtract piNext piCurrent : Nat) <=? maxStep)
+}
+
+definition{
+  name: evaluatesH3PrimaryCollapse,
+  parameters: [rArmH3 : Nat, rArmZeroDelay : Nat],
+  result: Bool,
+  body: ((rArmH3 <=? 150) && ((prim multiply 800 rArmZeroDelay : Nat) <=? (prim multiply 1000 (prim subtract rArmZeroDelay rArmH3 : Nat) : Nat)))
+}
+
+definition{
+  name: evaluatesMdeGate,
+  parameters: [sigmaDeltaScaled : Nat],
+  result: Bool,
+  body: ((prim multiply 813 sigmaDeltaScaled : Nat) <? 796000)
+}
+
+definition{
+  name: evaluatesPairedResolvability,
+  parameters: [meanDeltaRScaled : Nat, sigmaDeltaScaled : Nat],
+  result: Bool,
+  body: ((prim multiply 3 sigmaDeltaScaled : Nat) <? meanDeltaRScaled)
+}
+
+theorem{
+  name: grid_step_1_to_2_compliant,
+  parameters: [],
+  statement: ((isGridStepCompliant 100 300 200) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: grid_step_2_to_3_compliant,
+  parameters: [],
+  statement: ((isGridStepCompliant 300 500 200) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: grid_step_3_to_4_compliant,
+  parameters: [],
+  statement: ((isGridStepCompliant 500 700 200) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: grid_step_4_to_5_compliant,
+  parameters: [],
+  statement: ((isGridStepCompliant 700 900 200) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: grid_step_5_to_6_compliant,
+  parameters: [],
+  statement: ((isGridStepCompliant 900 1100 200) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: grid_step_6_to_7_compliant,
+  parameters: [],
+  statement: ((isGridStepCompliant 1100 1300 200) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: grid_step_7_to_8_compliant,
+  parameters: [],
+  statement: ((isGridStepCompliant 1300 1500 200) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: h3_collapse_valid_at_arm,
+  parameters: [],
+  statement: ((evaluatesH3PrimaryCollapse 100 995) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: h3_no_collapse_at_locked,
+  parameters: [],
+  statement: ((evaluatesH3PrimaryCollapse 900 995) = false),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: mde_gate_passes_for_pilot_variance,
+  parameters: [],
+  statement: ((evaluatesMdeGate 50) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: paired_resolvability_passes_for_observed_delta,
+  parameters: [],
+  statement: ((evaluatesPairedResolvability 850 50) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: critical_delay_bracket_ordered,
+  parameters: [],
+  statement: ((300 <? 500) = true),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

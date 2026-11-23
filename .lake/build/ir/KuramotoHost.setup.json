@@ -1,0 +1,7 @@
+{"plugins": [],
+ "package": "kuramoto_lexlean_host",
+ "options": {},
+ "name": "KuramotoHost",
+ "isModule": true,
+ "importArts": {},
+ "dynlibs": []}

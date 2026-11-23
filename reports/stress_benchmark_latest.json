@@ -1,0 +1,190 @@
+{
+  "timestamp": "2026-11-23T02:46:22.870032+00:00",
+  "total_duration_seconds": 8.134955004003132,
+  "all_suites_passed": true,
+  "suites": [
+    {
+      "suite_id": "SUITE-S1",
+      "name": "High-Oscillator Multi-Delay Dimensionless Rescaling Invariance",
+      "invariant": "INV-026a",
+      "status": true,
+      "errors": [],
+      "duration": 3.1962834059959278,
+      "evaluations": [
+        {
+          "N": 10,
+          "alpha": 2.0,
+          "steps": 300,
+          "max_divergence": 0.0,
+          "status": true
+        },
+        {
+          "N": 50,
+          "alpha": 2.5,
+          "steps": 300,
+          "max_divergence": 6.245004513516506e-17,
+          "status": true
+        },
+        {
+          "N": 100,
+          "alpha": 1.5,
+          "steps": 250,
+          "max_divergence": 1.3877787807814457e-16,
+          "status": true
+        },
+        {
+          "N": 250,
+          "alpha": 2.0,
+          "steps": 150,
+          "max_divergence": 0.0,
+          "status": true
+        }
+      ]
+    },
+    {
+      "suite_id": "SUITE-S2",
+      "name": "Asymptotic Order Parameter Scaling (Rayleigh Decoupled Baseline)",
+      "invariant": "INV-026b",
+      "status": true,
+      "errors": [],
+      "duration": 0.0076046379981562495,
+      "scaling_exponent_fitted": -0.4909414835230589,
+      "scaling_exponent_theory": -0.5,
+      "evaluations": [
+        {
+          "N": 2,
+          "empirical_mean_R": 0.5993457612921727,
+          "theoretical_R": 0.6266570686577501,
+          "relative_error": 0.04358254096467159,
+          "status": true
+        },
+        {
+          "N": 10,
+          "empirical_mean_R": 0.27484628848362197,
+          "theoretical_R": 0.28024956081989644,
+          "relative_error": 0.019280216962576806,
+          "status": true
+        },
+        {
+          "N": 50,
+          "empirical_mean_R": 0.10536464081529393,
+          "theoretical_R": 0.12533141373155002,
+          "relative_error": 0.1593117983893754,
+          "status": true
+        },
+        {
+          "N": 100,
+          "empirical_mean_R": 0.08310145754367718,
+          "theoretical_R": 0.0886226925452758,
+          "relative_error": 0.062300465524424455,
+          "status": true
+        },
+        {
+          "N": 250,
+          "empirical_mean_R": 0.05918503219062118,
+          "theoretical_R": 0.05604991216397929,
+          "relative_error": 0.05593443246565311,
+          "status": true
+        },
+        {
+          "N": 500,
+          "empirical_mean_R": 0.0419373683216159,
+          "theoretical_R": 0.03963327297606011,
+          "relative_error": 0.058135379002070955,
+          "status": true
+        },
+        {
+          "N": 1000,
+          "empirical_mean_R": 0.026362103820209298,
+          "theoretical_R": 0.028024956081989644,
+          "relative_error": 0.059334696436829946,
+          "status": true
+        }
+      ]
+    },
+    {
+      "suite_id": "SUITE-S3",
+      "name": "Multi-Delay Transition & Bifurcation / Incoherence Collapse",
+      "invariant": "INV-026c",
+      "status": true,
+      "errors": [],
+      "duration": 0.27297473299404373,
+      "R_sync_pi_0_10": 0.9974668737012216,
+      "R_collapse_pi_0_50": 0.31335038754585764,
+      "delta_R_drop": 0.6841164861553639
+    },
+    {
+      "suite_id": "SUITE-S4",
+      "name": "Second-Order Heun DDE Convergence in Multi-Delay Network",
+      "invariant": "INV-026c",
+      "status": true,
+      "errors": [],
+      "duration": 0.03683783899759874,
+      "err_dt0_dt1": 4.5369501999736883e-07,
+      "err_dt1_dt2": 1.1336796945649041e-07,
+      "convergence_ratio": 4.001968299974648,
+      "empirical_order": 2.0007097395448783
+    },
+    {
+      "suite_id": "SUITE-S5",
+      "name": "Phase Velocity & Energy Dissipation Boundedness Invariant",
+      "invariant": "INV-026d",
+      "status": true,
+      "errors": [],
+      "duration": 0.13477422199503053,
+      "theoretical_velocity_ceiling": 18.635578674390096,
+      "max_observed_velocity": 15.925111769472977,
+      "headroom_pct": 14.544581374561622
+    },
+    {
+      "suite_id": "SUITE-S6",
+      "name": "Throughput & Scaling Benchmarks (N=2 to 500)",
+      "invariant": "BENCH-026",
+      "status": true,
+      "errors": [],
+      "duration": 4.48577062899858,
+      "benchmarks": [
+        {
+          "N": 2,
+          "steps": 1000,
+          "wall_seconds": 0.04236582100566011,
+          "timesteps_per_second": 23603.93298801879,
+          "oscillator_steps_per_second": 47207.86597603758,
+          "memory_kb": 0.40625
+        },
+        {
+          "N": 10,
+          "steps": 1000,
+          "wall_seconds": 0.04542630999640096,
+          "timesteps_per_second": 22013.674456041623,
+          "oscillator_steps_per_second": 220136.74456041623,
+          "memory_kb": 3.28125
+        },
+        {
+          "N": 50,
+          "steps": 1000,
+          "wall_seconds": 0.13434877200052142,
+          "timesteps_per_second": 7443.313289057222,
+          "oscillator_steps_per_second": 372165.6644528611,
+          "memory_kb": 47.65625
+        },
+        {
+          "N": 100,
+          "steps": 1000,
+          "wall_seconds": 0.3551224260008894,
+          "timesteps_per_second": 2815.93030116745,
+          "oscillator_steps_per_second": 281593.03011674504,
+          "memory_kb": 173.4375
+        },
+        {
+          "N": 250,
+          "steps": 1000,
+          "wall_seconds": 3.9034231460027513,
+          "timesteps_per_second": 256.1853948691258,
+          "oscillator_steps_per_second": 64046.34871728144,
+          "memory_kb": 1019.53125
+        }
+      ]
+    }
+  ]
+}

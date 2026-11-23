@@ -1,0 +1,6 @@
+name = "kuramoto_lexlean_host"
+version = "0.1.0"
+defaultTargets = ["KuramotoHost"]
+
+[[lean_lib]]
+name = "KuramotoHost"

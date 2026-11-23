@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{H3Specification}}
+\noindent Kind: \texttt{structure}.\par
+\noindent Field \texttt{maxGridStepPi}: \texttt{Nat}.\par
+\noindent Field \texttt{collapseOrderThreshold}: \texttt{Nat}.\par
+\noindent Field \texttt{deltaRMinFactor}: \texttt{Nat}.\par
+\noindent Field \texttt{mdeThresholdScaled}: \texttt{Nat}.\par
+\subsection*{\texttt{nominalH3Specification}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{H3Specification}.\par
+\noindent Definition: \texttt{(\{ maxGridStepPi := 200, collapseOrderThreshold := 150, deltaRMinFactor := 800, mdeThresholdScaled := 796 \} : H3Specification)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{isGridStepCompliant}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(piCurrent : Nat) (piNext : Nat) (maxStep : Nat)}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.ble ((LexLeanRuntime.subtract (piNext) (piCurrent) : Nat)) (maxStep))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{evaluatesH3PrimaryCollapse}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(rArmH3 : Nat) (rArmZeroDelay : Nat)}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{((Nat.ble (rArmH3) (150)) \&\& (Nat.ble ((LexLeanRuntime.multiply (800) (rArmZeroDelay) : Nat)) ((LexLeanRuntime.multiply (1000) ((LexLeanRuntime.subtract (rArmZeroDelay) (rArmH3) : Nat)) : Nat))))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{evaluatesMdeGate}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(sigmaDeltaScaled : Nat)}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.blt ((LexLeanRuntime.multiply (813) (sigmaDeltaScaled) : Nat)) (796000))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{evaluatesPairedResolvability}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(meanDeltaRScaled : Nat) (sigmaDeltaScaled : Nat)}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.blt ((LexLeanRuntime.multiply (3) (sigmaDeltaScaled) : Nat)) (meanDeltaRScaled))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{grid\_step\_1\_to\_2\_compliant}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(isGridStepCompliant (100) (300) (200) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{grid\_step\_2\_to\_3\_compliant}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(isGridStepCompliant (300) (500) (200) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{grid\_step\_3\_to\_4\_compliant}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(isGridStepCompliant (500) (700) (200) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{grid\_step\_4\_to\_5\_compliant}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(isGridStepCompliant (700) (900) (200) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{grid\_step\_5\_to\_6\_compliant}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(isGridStepCompliant (900) (1100) (200) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{grid\_step\_6\_to\_7\_compliant}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(isGridStepCompliant (1100) (1300) (200) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{grid\_step\_7\_to\_8\_compliant}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(isGridStepCompliant (1300) (1500) (200) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{h3\_collapse\_valid\_at\_arm}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(evaluatesH3PrimaryCollapse (100) (995) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{h3\_no\_collapse\_at\_locked}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(evaluatesH3PrimaryCollapse (900) (995) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{mde\_gate\_passes\_for\_pilot\_variance}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(evaluatesMdeGate (50) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{paired\_resolvability\_passes\_for\_observed\_delta}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(evaluatesPairedResolvability (850) (50) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{critical\_delay\_bracket\_ordered}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{((Nat.blt (300) (500)) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}
