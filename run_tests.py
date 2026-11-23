@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Automated Test Runner & Formal Verification Report Generator for Kuramoto Protocol R3
-Target: /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean (kuramoto-lean)
+Target: /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-prism (kuramoto-lean)
 Rewritten from: /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto
 Governed by: ADR-0024, Kuramoto R3 Formalization Specification, and PrismPM Framework
 """

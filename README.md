@@ -10,7 +10,7 @@
 
 Formal specification, invariant verification, pre-registered collapse hypothesis certification, high-oscillator ($N \le 1000$) multi-delay stress benchmarking, and automated CI/CD pre-commit enforcement for the delay-coupled Kuramoto oscillator system. Authored in **LexLean Language 1.2** with full **Lean 4 kernel** formal attestation and published into production using **PrismPM**.
 
-- **Subsystem Target**: [`/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean)
+- **Subsystem Target**: [`/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-prism`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-prism)
 - **Sibling Alias**: [`/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lean`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lean)
 - **Original Empirical Subsystem**: [`/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto)
 - **Governing Architecture Records**:
@@ -37,7 +37,7 @@ Originating from empirical simulations in [`SUBSYSTEMS/kuramoto`](file:///run/me
    - **Delay-Induced Incoherence Collapse (`INV-026c`)**: Mapped in-phase locking ($R = 0.9975$ at $\Pi = 0.10, \Theta_\tau = 0.51$) to collapse ($R \le 0.35$ at $\Pi = 0.50, \Theta_\tau = 2.55$) with $\Delta R \ge 0.50$.
    - **Second-Order Heun DDE Convergence (`INV-026c`)**: Cauchy error ratio $r = 4.0020$ ($p = 2.0007$) under multi-delay coupling.
    - **Phase Velocity Bound (`INV-026d`)**: Validated $|\dot{\theta}_i(t)| \le \max_i |\omega_i| + K$ with $> 18\%$ stability headroom.
-5. **Production Compilation via PrismPM**: Published through `prismpm build` into an immutable release under [`production/build/ef8d8b4fcea4.../`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/production/build/ef8d8b4fcea47e3c79815c65fda52e00b3026898b4beedc55e5fd50b72d659a1).
+5. **Production Compilation via PrismPM**: Published through `prismpm build` into an immutable release under [`production/build/ef8d8b4fcea4.../`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-prism/production/build/ef8d8b4fcea47e3c79815c65fda52e00b3026898b4beedc55e5fd50b72d659a1).
 6. **Automated CI/CD & Pre-Commit Hook**: Local git pre-commit hook runs the 9-suite verification runner, auto-generates Markdown audit docs, and atomically stages reports into each commit.
 
 ---
@@ -126,7 +126,7 @@ $$R(\alpha t; \text{scaled}) \equiv R(t; \text{unscaled})$$
 ## 5. Formal Architecture & Directory Tree
 
 ```
-kuramoto-lexlean/  (alias: kuramoto-lean/)
+kuramoto-prism/  (alias: kuramoto-lean/)
 ├── README.md                   # Authoritative subsystem documentation
 ├── lean-toolchain              # Pinned Lean toolchain (leanprover/lean4:v4.32.2)
 ├── lakefile.toml               # Lean 4 host library definition
@@ -181,7 +181,7 @@ kuramoto-lexlean/  (alias: kuramoto-lean/)
 Execute the full 9-suite automated verification harness:
 
 ```bash
-cd /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean
+cd /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-prism
 ./run-tests.sh
 ```
 
@@ -253,7 +253,7 @@ The hook at `.githooks/pre-commit` automatically:
 4. If any theorem, invariant, or kernel proof fails, the commit is immediately aborted.
 
 ### 7.2 Remote GitHub Actions Pipeline
-Configured in [`.github/workflows/verify-test.yml`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/.github/workflows/verify-test.yml):
+Configured in [`.github/workflows/verify-test.yml`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-prism/.github/workflows/verify-test.yml):
 - Automatically triggers on `push` and `pull_request` to `main` and `master`.
 - Sets up pinned Lean 4 toolchain (`v4.32.2`) and Python 3.11.
 - Executes full 9-suite verification runner.
