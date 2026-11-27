@@ -1,0 +1,36 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"r": "69c9ccd3610f8743.ir",
+  "o":
+  ["acf128bb06df7b07.olean",
+   "6e35675273a459c8.olean.server",
+   "57a81c821e9f06d1.olean.private"],
+  "m": true,
+  "i": "5df7fa0b173be54a.ilean",
+  "c": "a4229e8f7e2f4fc5.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/.lake/build/lib/lean /home/multiplic/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/proof/NeuromorphicKuramotoInvariants.lean -o /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/.lake/build/lib/lean/proof/NeuromorphicKuramotoInvariants.olean -i /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/.lake/build/lib/lean/proof/NeuromorphicKuramotoInvariants.ilean -c /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/.lake/build/ir/proof/NeuromorphicKuramotoInvariants.c --setup /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/.lake/build/ir/proof/NeuromorphicKuramotoInvariants.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["proof.NeuromorphicKuramotoInvariants:deps",
+   [["deps",
+     [["kuramoto_lexlean_host/NeuromorphicKuramotoInvariants:extraDep",
+       [["@kuramoto_lexlean_host:extraDep", "00000000000006bb"]]],
+      ["imports", "00000000000006bb"]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.32.2, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+   "7508232886a2752a"],
+  ["/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/proof/NeuromorphicKuramotoInvariants.lean",
+   "1a27fa655a5aeef0"],
+  ["options", "00000000000006bb"],
+  ["isModule: true", "760fcc16989f4b9b"],
+  ["Module.name: proof.NeuromorphicKuramotoInvariants", "df07bd64ea8fbb5f"],
+  ["Package.id?: (some kuramoto_lexlean_host)", "2fc81f063b2038d0"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "003ee0b1632fdeda"}

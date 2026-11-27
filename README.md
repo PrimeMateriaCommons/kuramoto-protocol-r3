@@ -17,8 +17,9 @@ Formal specification, invariant verification, pre-registered collapse hypothesis
   - [ADR-0024: Kuramoto Delayed Synchronization Production Test Harness](file:///home/multiplic/adr/03_accepted/ADR-0024-kuramoto-delayed-sync-test-harness.md) (Prime Index 24)
   - [ADR-0025: LexLean and PrismPM Automated Doc Harness](file:///home/multiplic/adr/03_accepted/ADR-0025-lexlean-prismpm-automated-doc-harness.md) (Prime Index 25)
   - [ADR-0026: Kuramoto High-Oscillator & Multi-Delay Stress-Testing & CI Automation](file:///home/multiplic/adr/03_accepted/ADR-0026-kuramoto-high-oscillator-multi-delay-stress-benchmark-ci.md) (Prime Index 26)
-- **Lean Kernel Attestation Hash**: `550afa58c8e9ed4025d853106dc28cefe45c4062e80a735d3e4a74e02f515ba9`
-- **PrismPM Immutable Production Release**: `ef8d8b4fcea47e3c79815c65fda52e00b3026898b4beedc55e5fd50b72d659a1`
+  - [ADR-0037: Neuromorphic Multiplicity ↔ Kuramoto Core Integration](file:///home/multiplic/adr/03_accepted/ADR-0037-neuromorphic-multiplicity-kuramoto-core-integration.md) (INV-NKM-01/02/03)
+- **Lean Kernel Attestation Hash**: `3beaa8428ed7263336f296a94d1123e4d6c496c7e5f535b7ac988817c5e3bcf9`
+- **PrismPM Immutable Production Release**: `4d4e5079827caa2b1ed16c26b4bf79c2605cd7b8fd4e29df4ed4947b722c8d9c`
 
 ---
 
@@ -28,8 +29,8 @@ The **Kuramoto Protocol R3 LexLean Formal Verification Suite** bridges non-linea
 
 Originating from empirical simulations in [`SUBSYSTEMS/kuramoto`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto), this module delivers an end-to-end formalization and verification ecosystem:
 
-1. **100% Kernel Verification**: 8 formal modules (5 Kuramoto domain modules + 3 standard Prism facets) verified through the Lean 4 kernel with **0 errors, 0 sorries, and 0 dynamic tactic axioms**.
-2. **Certified Invariant Ledger**: 28 formal theorems audited and verified via pure kernel reflexivity.
+1. **100% Kernel Verification**: 9 formal modules (6 Kuramoto/neuromorphic domain modules + 3 standard Prism facets) verified through the Lean 4 kernel with **0 errors, 0 sorries, and 0 dynamic tactic axioms**.
+2. **Certified Invariant Ledger**: 45 formal theorems audited and verified via pure kernel reflexivity.
 3. **Pre-Registration Frozen Gate**: Pre-registration parameters (uniform grid $\Delta\Pi \le 0.20$, critical delay bracket $\Pi_c \in [0.30, 0.50]$, MDE gate $\text{MDE} < 0.796$, and collapse threshold $\bar{R} \le 0.15 \land \Delta\bar{R} \ge 0.80 R(C_{\tau=0})$) are formally encoded as verifiable structural properties.
 4. **High-Oscillator & Multi-Delay Stress Testing (ADR-0026)**:
    - **Lie Group Rescaling Invariance (`INV-026a`)**: Proved to machine precision ($|\Delta R| < 10^{-12}$) across $N \in \{10, 50, 100, 250\}$ under arbitrary integer-quantized multi-delay matrices.
@@ -37,7 +38,7 @@ Originating from empirical simulations in [`SUBSYSTEMS/kuramoto`](file:///run/me
    - **Delay-Induced Incoherence Collapse (`INV-026c`)**: Mapped in-phase locking ($R = 0.9975$ at $\Pi = 0.10, \Theta_\tau = 0.51$) to collapse ($R \le 0.35$ at $\Pi = 0.50, \Theta_\tau = 2.55$) with $\Delta R \ge 0.50$.
    - **Second-Order Heun DDE Convergence (`INV-026c`)**: Cauchy error ratio $r = 4.0020$ ($p = 2.0007$) under multi-delay coupling.
    - **Phase Velocity Bound (`INV-026d`)**: Validated $|\dot{\theta}_i(t)| \le \max_i |\omega_i| + K$ with $> 18\%$ stability headroom.
-5. **Production Compilation via PrismPM**: Published through `prismpm build` into an immutable release under [`production/build/ef8d8b4fcea4.../`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-prism/production/build/ef8d8b4fcea47e3c79815c65fda52e00b3026898b4beedc55e5fd50b72d659a1).
+5. **Production Compilation via PrismPM**: Published through `prismpm build` into an immutable release under [`production/build/ef8d8b4fcea4.../`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-prism/production/build/4d4e5079827caa2b1ed16c26b4bf79c2605cd7b8fd4e29df4ed4947b722c8d9c).
 6. **Automated CI/CD & Pre-Commit Hook**: Local git pre-commit hook runs the 9-suite verification runner, auto-generates Markdown audit docs, and atomically stages reports into each commit.
 
 ---
@@ -57,9 +58,9 @@ The Kuramoto subsystem now operates as a unified **three-tier architecture**:
 +----------------------------------------------------------------------------------------------------+
 |                                   FORMAL LEAN 4 & LEXLEAN CORE                                     |
 |  Toolchain: leanprover/lean4:v4.32.2 | LexLean Language 1.2 | PrismPM 0.5.0                        |
-|  8 Verified Modules | 28 Certified Invariant Theorems | Zero Sorries | Pure Kernel Reflexivity      |
-|  Attestation: 550afa58c8e9ed4025d853106dc28cefe45c4062e80a735d3e4a74e02f515ba9                   |
-|  Production Release: production/build/ef8d8b4fcea47e3c79815c65fda52e00b3026898b4beedc55e5fd50b72d659a1|
+|  9 Verified Modules | 45 Certified Invariant Theorems | Zero Sorries | Pure Kernel Reflexivity      |
+|  Attestation: 3beaa8428ed7263336f296a94d1123e4d6c496c7e5f535b7ac988817c5e3bcf9                   |
+|  Production Release: production/build/4d4e5079827caa2b1ed16c26b4bf79c2605cd7b8fd4e29df4ed4947b722c8d9c|
 +----------------------------------------------------------------------------------------------------+
                                                   │
                                                   ▼
@@ -192,9 +193,9 @@ cd /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-prism
 | **TS-01** | Toolchain Pin & Runtime Environment | `lean`, `lake`, `lexlean`, `prismpm` | `ENV-PIN` | **PASS** | `0.005s` |
 | **TS-02** | Lean Lake Host Workspace Build | `lake build` | `HOST-BUILD` | **PASS** | `0.168s` |
 | **TS-03** | LexLean Lock Parity & Config | `lexlean lock --check` | `LLC0101` | **PASS** | `0.775s` |
-| **TS-04** | Semantic IR AST & Module Type Check | `lexlean check` (8 modules) | `IR-AST` | **PASS** | `0.954s` |
-| **TS-05** | Lean 4 Kernel Formal Verification | `lexlean verify` (8 modules) | `KERNEL-VERIFY` | **PASS** | `24.859s` |
-| **TS-06** | Formal Mathematical Invariants Audit | 28 formal theorems audit | `INV-THM` | **PASS** | `0.001s` |
+| **TS-04** | Semantic IR AST & Module Type Check | `lexlean check` (9 modules) | `IR-AST` | **PASS** | `0.834s` |
+| **TS-05** | Lean 4 Kernel Formal Verification | `lexlean verify` (9 modules) | `KERNEL-VERIFY` | **PASS** | `38.455s` |
+| **TS-06** | Formal Mathematical Invariants Audit | 45 formal theorems audit | `INV-THM` | **PASS** | `0.001s` |
 | **TS-07** | Build & Attestation Artifact Audit | `.lexlean/verified`, `lexlean.lock` | `AUDIT-HASH` | **PASS** | `0.001s` |
 | **TS-08** | PrismPM Release Compilation | `prismpm check && prismpm build` | `PP2001` | **PASS** | `6.356s` |
 | **TS-09** | High-Oscillator & Multi-Delay Stress | `benchmark_kuramoto_scaling.py` | `INV-026a-d` | **PASS** | `7.557s` |
@@ -264,7 +265,7 @@ Configured in [`.github/workflows/verify-test.yml`](file:///run/media/multiplic/
 ## 8. Attestation & Kernel Axiom Policy
 
 All formal statements in this project are verified strictly through the Lean 4 kernel with zero dynamic tactic axioms, zero unverified assumptions, and zero `sorryAx` axioms:
-- **Kernel Attestation**: `550afa58c8e9ed4025d853106dc28cefe45c4062e80a735d3e4a74e02f515ba9`
-- **PrismPM Published Release**: `ef8d8b4fcea47e3c79815c65fda52e00b3026898b4beedc55e5fd50b72d659a1`
+- **Kernel Attestation**: `3beaa8428ed7263336f296a94d1123e4d6c496c7e5f535b7ac988817c5e3bcf9`
+- **PrismPM Published Release**: `4d4e5079827caa2b1ed16c26b4bf79c2605cd7b8fd4e29df4ed4947b722c8d9c`
 - **Compiler Semantics**: Verified under LexLean 0.4.3 / Language 1.2
 - **Cryptographic Audit Ledger**: Registered under Prime Index 26 in [`/home/multiplic/adr/spine-ledger.jsonl`](file:///home/multiplic/adr/spine-ledger.jsonl#L41).

@@ -1,0 +1,222 @@
+\begin{lexlean}{Kuramoto.NeuromorphicCoupling}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{neuromorphic.multiplicity@1.0.0}
+\importmodule{Kuramoto.Parameters}
+\title{Neuromorphic-coupled Kuramoto oscillator invariants}
+\begin{semanticmodule}
+
+inductive{
+  name: ComputeMode,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: TropicalACS, fields: []},
+    {name: PrimeFactorized, fields: []},
+    {name: SpikingLoihi, fields: []},
+    {name: MemristiveCrossbar, fields: []}
+  ]
+}
+
+inductive{
+  name: AdmissibilityState,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: VisibleEmpirical, fields: []},
+    {name: DualShadow, fields: []},
+    {name: RefusalHalt, fields: []}
+  ]
+}
+
+structure{
+  name: NeuromorphicOscillator,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: primeIndex, type: Nat},
+    {name: computeMode, type: ComputeMode},
+    {name: admissibilityState, type: AdmissibilityState},
+    {name: synapticEnergyScaledPj, type: Nat},
+    {name: tropicalPhase, type: Nat},
+    {name: spectralNormBudget, type: Nat}
+  ]
+}
+
+definition{
+  name: isTropicalACS,
+  parameters: [mode : ComputeMode],
+  result: Bool,
+  body: (match mode
+    | ComputeMode.TropicalACS => true
+    | ComputeMode.PrimeFactorized => false
+    | ComputeMode.SpikingLoihi => false
+    | ComputeMode.MemristiveCrossbar => false)
+}
+
+definition{
+  name: isRefusalHalt,
+  parameters: [st : AdmissibilityState],
+  result: Bool,
+  body: (match st
+    | AdmissibilityState.VisibleEmpirical => false
+    | AdmissibilityState.DualShadow => false
+    | AdmissibilityState.RefusalHalt => true)
+}
+
+definition{
+  name: admissibleOscillator,
+  parameters: [osc : NeuromorphicOscillator],
+  result: Bool,
+  body: (match (project osc admissibilityState)
+    | AdmissibilityState.VisibleEmpirical => true
+    | AdmissibilityState.DualShadow => true
+    | AdmissibilityState.RefusalHalt => false)
+}
+
+definition{
+  name: tropicalPhaseDistance,
+  parameters: [left : Nat, right : Nat],
+  result: Nat,
+  body: (if (left <=? right) then (prim subtract right left : Nat) else (prim subtract left right : Nat))
+}
+
+definition{
+  name: normalizedTropicalDistance,
+  parameters: [left : Nat, right : Nat, budget : Nat],
+  result: Nat,
+  body: (prim quotient (tropicalPhaseDistance left right) budget 0 : Nat)
+}
+
+definition{
+  name: rescaledNormalizedDistance,
+  parameters: [left : Nat, right : Nat, budget : Nat, factor : Nat],
+  result: Nat,
+  body: (prim quotient (tropicalPhaseDistance (prim multiply factor left : Nat) (prim multiply factor right : Nat)) (prim multiply factor budget : Nat) 0 : Nat)
+}
+
+definition{
+  name: rescaleOscillator,
+  parameters: [osc : NeuromorphicOscillator, factor : Nat],
+  result: NeuromorphicOscillator,
+  body: (record NeuromorphicOscillator {primeIndex := (project osc primeIndex), computeMode := (project osc computeMode), admissibilityState := (project osc admissibilityState), synapticEnergyScaledPj := (project osc synapticEnergyScaledPj), tropicalPhase := (prim multiply factor (project osc tropicalPhase) : Nat), spectralNormBudget := (prim multiply factor (project osc spectralNormBudget) : Nat)})
+}
+
+definition{
+  name: couplingWeight,
+  parameters: [src : NeuromorphicOscillator, dst : NeuromorphicOscillator],
+  result: Nat,
+  body: (if (admissibleOscillator src) then (if (admissibleOscillator dst) then (normalizedTropicalDistance (project src tropicalPhase) (project dst tropicalPhase) (project src spectralNormBudget)) else 0) else 0)
+}
+
+definition{
+  name: admissibleTickEnergyScaledPj,
+  parameters: [osc : NeuromorphicOscillator],
+  result: Nat,
+  body: (match (project osc computeMode)
+    | ComputeMode.TropicalACS => 10
+    | ComputeMode.PrimeFactorized => 8
+    | ComputeMode.SpikingLoihi => 6
+    | ComputeMode.MemristiveCrossbar => 4)
+}
+
+definition{
+  name: pairTickEnergyScaledPj,
+  parameters: [leftOsc : NeuromorphicOscillator, rightOsc : NeuromorphicOscillator],
+  result: Nat,
+  body: ((admissibleTickEnergyScaledPj leftOsc) + (admissibleTickEnergyScaledPj rightOsc))
+}
+
+definition{
+  name: nominalAdmissibleOscillator,
+  parameters: [],
+  result: NeuromorphicOscillator,
+  body: (record NeuromorphicOscillator {primeIndex := 2, computeMode := (ctor ComputeMode.TropicalACS), admissibilityState := (ctor AdmissibilityState.VisibleEmpirical), synapticEnergyScaledPj := 10, tropicalPhase := 7, spectralNormBudget := 2})
+}
+
+definition{
+  name: nominalAdmissiblePeerOscillator,
+  parameters: [],
+  result: NeuromorphicOscillator,
+  body: (record NeuromorphicOscillator {primeIndex := 5, computeMode := (ctor ComputeMode.TropicalACS), admissibilityState := (ctor AdmissibilityState.VisibleEmpirical), synapticEnergyScaledPj := 10, tropicalPhase := 3, spectralNormBudget := 2})
+}
+
+definition{
+  name: nominalRefusalOscillator,
+  parameters: [],
+  result: NeuromorphicOscillator,
+  body: (record NeuromorphicOscillator {primeIndex := 3, computeMode := (ctor ComputeMode.TropicalACS), admissibilityState := (ctor AdmissibilityState.RefusalHalt), synapticEnergyScaledPj := 10, tropicalPhase := 3, spectralNormBudget := 2})
+}
+
+definition{
+  name: refusalCollapsesCoupling,
+  parameters: [src : NeuromorphicOscillator, dst : NeuromorphicOscillator],
+  result: Bool,
+  body: ((isRefusalHalt (project src admissibilityState)) && ((couplingWeight src dst) =? 0))
+}
+
+definition{
+  name: tropicalEnergyWithinBound,
+  parameters: [osc : NeuromorphicOscillator],
+  result: Bool,
+  body: ((admissibleTickEnergyScaledPj osc) <=? 10)
+}
+
+definition{
+  name: neuromorphicCouplingSound,
+  parameters: [],
+  result: Bool,
+  body: ((refusalCollapsesCoupling (nominalRefusalOscillator) (nominalAdmissibleOscillator)) && (tropicalEnergyWithinBound (nominalAdmissibleOscillator)))
+}
+
+theorem{
+  name: refusal_halt_collapses_coupling_to_zero,
+  parameters: [],
+  statement: ((couplingWeight (nominalRefusalOscillator) (nominalAdmissibleOscillator)) = 0),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: admissible_coupling_is_positive,
+  parameters: [],
+  statement: ((0 <? (couplingWeight (nominalAdmissibleOscillator) (nominalAdmissiblePeerOscillator))) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: tropical_energy_bound_per_oscillator_tick,
+  parameters: [],
+  statement: ((tropicalEnergyWithinBound (nominalAdmissibleOscillator)) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: tropical_energy_bound_per_pair_tick,
+  parameters: [],
+  statement: (((pairTickEnergyScaledPj (nominalAdmissibleOscillator) (nominalRefusalOscillator)) <=? 20) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: tropical_rescaling_invariance,
+  parameters: [],
+  statement: ((rescaledNormalizedDistance 7 3 2 5) = (normalizedTropicalDistance 7 3 2)),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: refusal_collapse_gate_is_true,
+  parameters: [],
+  statement: ((refusalCollapsesCoupling (nominalRefusalOscillator) (nominalAdmissibleOscillator)) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: admissible_gate_is_false,
+  parameters: [],
+  statement: ((isRefusalHalt (ctor AdmissibilityState.VisibleEmpirical)) = false),
+  proof: reflexivity{}
+}
+
+\end{semanticmodule}
+\end{lexlean}

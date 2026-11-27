@@ -3,7 +3,7 @@ name = "kuramoto-lexlean"
 language = "1.2"
 module_prefix = "Kuramoto"
 source_roots = ["src"]
-entrypoints = ["src/Foundation/Arch.lex.tex", "src/Foundation/Qual.lex.tex", "src/Foundation/Sec.lex.tex", "src/Kuramoto/Hypothesis.lex.tex", "src/Kuramoto/Invariants.lex.tex", "src/Kuramoto/Parameters.lex.tex", "src/Kuramoto/Regimes.lex.tex", "src/Main.lex.tex"]
+entrypoints = ["src/Foundation/Arch.lex.tex", "src/Foundation/Qual.lex.tex", "src/Foundation/Sec.lex.tex", "src/Kuramoto/Hypothesis.lex.tex", "src/Kuramoto/Invariants.lex.tex", "src/Kuramoto/NeuromorphicCoupling.lex.tex", "src/Kuramoto/Parameters.lex.tex", "src/Kuramoto/Regimes.lex.tex", "src/Main.lex.tex"]
 build_root = ".lexlean"
 lockfile = "lexlean.lock"
 lean_workspace = "."
@@ -21,6 +21,11 @@ kind = "builtin"
 [[lexicon_source]]
 package = "lexlean.std.nat"
 kind = "builtin"
+
+[[lexicon_source]]
+package = "neuromorphic.multiplicity"
+kind = "path"
+path = "language/neuromorphic.multiplicity"
 
 [[lexicon_source]]
 package = "prism.arch"

@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{KuramotoParameters}}
+\noindent Kind: \texttt{structure}.\par
+\noindent Field \texttt{omega1}: \texttt{Nat}.\par
+\noindent Field \texttt{omega2}: \texttt{Nat}.\par
+\noindent Field \texttt{couplingK}: \texttt{Nat}.\par
+\noindent Field \texttt{delayTauMs}: \texttt{Nat}.\par
+\noindent Field \texttt{noiseSigmaScaled}: \texttt{Nat}.\par
+\noindent Field \texttt{stepDtMs}: \texttt{Nat}.\par
+\subsection*{\texttt{defaultPoint1Params}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{KuramotoParameters}.\par
+\noindent Definition: \texttt{(\{ omega1 := 10000, omega2 := 10400, couplingK := 2000, delayTauMs := 50, noiseSigmaScaled := 50, stepDtMs := 1 \} : KuramotoParameters)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{defaultPoint2Params}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{KuramotoParameters}.\par
+\noindent Definition: \texttt{(\{ omega1 := 10000, omega2 := 10400, couplingK := 2000, delayTauMs := 150, noiseSigmaScaled := 50, stepDtMs := 1 \} : KuramotoParameters)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{defaultPoint3Params}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{KuramotoParameters}.\par
+\noindent Definition: \texttt{(\{ omega1 := 10000, omega2 := 10400, couplingK := 2000, delayTauMs := 250, noiseSigmaScaled := 50, stepDtMs := 1 \} : KuramotoParameters)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{meanFrequency}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(p : KuramotoParameters)}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(LexLeanRuntime.quotient (((p).omega1 + (p).omega2)) (2) (0) : Nat)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{frequencyDetuning}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(p : KuramotoParameters)}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(LexLeanRuntime.subtract ((p).omega2) ((p).omega1) : Nat)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{isDelayQuantized}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(p : KuramotoParameters)}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.beq ((LexLeanRuntime.remainder ((p).delayTauMs) ((p).stepDtMs) (0) : Nat)) (0))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{parameters\_point1\_quantized}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(isDelayQuantized (defaultPoint1Params) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{mean\_frequency\_nominal}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(meanFrequency (defaultPoint1Params) = 10200)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{detuning\_nominal}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(frequencyDetuning (defaultPoint1Params) = 400)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

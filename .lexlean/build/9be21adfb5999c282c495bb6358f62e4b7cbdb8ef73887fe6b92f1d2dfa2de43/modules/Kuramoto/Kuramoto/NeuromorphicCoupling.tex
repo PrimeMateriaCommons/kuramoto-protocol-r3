@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{ComputeMode}}
+\noindent Kind: \texttt{inductive}.\par
+\noindent Constructor \texttt{TropicalACS}: \texttt{()}.\par
+\noindent Constructor \texttt{PrimeFactorized}: \texttt{()}.\par
+\noindent Constructor \texttt{SpikingLoihi}: \texttt{()}.\par
+\noindent Constructor \texttt{MemristiveCrossbar}: \texttt{()}.\par
+\subsection*{\texttt{AdmissibilityState}}
+\noindent Kind: \texttt{inductive}.\par
+\noindent Constructor \texttt{VisibleEmpirical}: \texttt{()}.\par
+\noindent Constructor \texttt{DualShadow}: \texttt{()}.\par
+\noindent Constructor \texttt{RefusalHalt}: \texttt{()}.\par
+\subsection*{\texttt{NeuromorphicOscillator}}
+\noindent Kind: \texttt{structure}.\par
+\noindent Field \texttt{primeIndex}: \texttt{Nat}.\par
+\noindent Field \texttt{computeMode}: \texttt{ComputeMode}.\par
+\noindent Field \texttt{admissibilityState}: \texttt{AdmissibilityState}.\par
+\noindent Field \texttt{synapticEnergyScaledPj}: \texttt{Nat}.\par
+\noindent Field \texttt{tropicalPhase}: \texttt{Nat}.\par
+\noindent Field \texttt{spectralNormBudget}: \texttt{Nat}.\par
+\subsection*{\texttt{isTropicalACS}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(mode : ComputeMode)}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(match mode with | ComputeMode.TropicalACS => true | ComputeMode.PrimeFactorized => false | ComputeMode.SpikingLoihi => false | ComputeMode.MemristiveCrossbar => false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{isRefusalHalt}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(st : AdmissibilityState)}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(match st with | AdmissibilityState.VisibleEmpirical => false | AdmissibilityState.DualShadow => false | AdmissibilityState.RefusalHalt => true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{admissibleOscillator}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(osc : NeuromorphicOscillator)}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(match (osc).admissibilityState with | AdmissibilityState.VisibleEmpirical => true | AdmissibilityState.DualShadow => true | AdmissibilityState.RefusalHalt => false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{tropicalPhaseDistance}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(left : Nat) (right : Nat)}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(if (Nat.ble (left) (right)) then (LexLeanRuntime.subtract (right) (left) : Nat) else (LexLeanRuntime.subtract (left) (right) : Nat))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{normalizedTropicalDistance}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(left : Nat) (right : Nat) (budget : Nat)}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(LexLeanRuntime.quotient (tropicalPhaseDistance (left) (right)) (budget) (0) : Nat)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{rescaledNormalizedDistance}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(left : Nat) (right : Nat) (budget : Nat) (factor : Nat)}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(LexLeanRuntime.quotient (tropicalPhaseDistance ((LexLeanRuntime.multiply (factor) (left) : Nat)) ((LexLeanRuntime.multiply (factor) (right) : Nat))) ((LexLeanRuntime.multiply (factor) (budget) : Nat)) (0) : Nat)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{rescaleOscillator}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(osc : NeuromorphicOscillator) (factor : Nat)}.\par
+\noindent Type: \texttt{NeuromorphicOscillator}.\par
+\noindent Definition: \texttt{(\{ primeIndex := (osc).primeIndex, computeMode := (osc).computeMode, admissibilityState := (osc).admissibilityState, synapticEnergyScaledPj := (osc).synapticEnergyScaledPj, tropicalPhase := (LexLeanRuntime.multiply (factor) ((osc).tropicalPhase) : Nat), spectralNormBudget := (LexLeanRuntime.multiply (factor) ((osc).spectralNormBudget) : Nat) \} : NeuromorphicOscillator)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{couplingWeight}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(src : NeuromorphicOscillator) (dst : NeuromorphicOscillator)}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(if admissibleOscillator (src) then (if admissibleOscillator (dst) then normalizedTropicalDistance ((src).tropicalPhase) ((dst).tropicalPhase) ((src).spectralNormBudget) else 0) else 0)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{admissibleTickEnergyScaledPj}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(osc : NeuromorphicOscillator)}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(match (osc).computeMode with | ComputeMode.TropicalACS => 10 | ComputeMode.PrimeFactorized => 8 | ComputeMode.SpikingLoihi => 6 | ComputeMode.MemristiveCrossbar => 4)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{pairTickEnergyScaledPj}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(leftOsc : NeuromorphicOscillator) (rightOsc : NeuromorphicOscillator)}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(admissibleTickEnergyScaledPj (leftOsc) + admissibleTickEnergyScaledPj (rightOsc))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{nominalAdmissibleOscillator}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{NeuromorphicOscillator}.\par
+\noindent Definition: \texttt{(\{ primeIndex := 2, computeMode := ComputeMode.TropicalACS, admissibilityState := AdmissibilityState.VisibleEmpirical, synapticEnergyScaledPj := 10, tropicalPhase := 7, spectralNormBudget := 2 \} : NeuromorphicOscillator)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{nominalRefusalOscillator}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{NeuromorphicOscillator}.\par
+\noindent Definition: \texttt{(\{ primeIndex := 3, computeMode := ComputeMode.TropicalACS, admissibilityState := AdmissibilityState.RefusalHalt, synapticEnergyScaledPj := 10, tropicalPhase := 3, spectralNormBudget := 2 \} : NeuromorphicOscillator)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{refusalCollapsesCoupling}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(src : NeuromorphicOscillator) (dst : NeuromorphicOscillator)}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(isRefusalHalt ((src).admissibilityState) \&\& (Nat.beq (couplingWeight (src) (dst)) (0)))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{tropicalEnergyWithinBound}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(osc : NeuromorphicOscillator)}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(Nat.ble (admissibleTickEnergyScaledPj (osc)) (10))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{neuromorphicCouplingSound}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(refusalCollapsesCoupling (nominalRefusalOscillator) (nominalAdmissibleOscillator) \&\& tropicalEnergyWithinBound (nominalAdmissibleOscillator))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{refusal\_halt\_collapses\_coupling\_to\_zero}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(couplingWeight (nominalRefusalOscillator) (nominalAdmissibleOscillator) = 0)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{admissible\_coupling\_is\_positive}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{((Nat.blt (0) (couplingWeight (nominalAdmissibleOscillator) (nominalAdmissibleOscillator))) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{tropical\_energy\_bound\_per\_oscillator\_tick}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(tropicalEnergyWithinBound (nominalAdmissibleOscillator) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{tropical\_energy\_bound\_per\_pair\_tick}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{((Nat.ble (pairTickEnergyScaledPj (nominalAdmissibleOscillator) (nominalRefusalOscillator)) (20)) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{tropical\_rescaling\_invariance}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(rescaledNormalizedDistance (7) (3) (2) (5) = normalizedTropicalDistance (7) (3) (2))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{refusal\_collapse\_gate\_is\_true}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(refusalCollapsesCoupling (nominalRefusalOscillator) (nominalAdmissibleOscillator) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{admissible\_gate\_is\_false}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(isRefusalHalt (AdmissibilityState.VisibleEmpirical) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

@@ -1,0 +1,28 @@
+module
+import Kuramoto.Kuramoto.NeuromorphicCoupling
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.AdmissibilityState
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.ComputeMode
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.NeuromorphicOscillator
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.admissibleOscillator
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.admissibleTickEnergyScaledPj
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.admissible_coupling_is_positive
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.admissible_gate_is_false
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.couplingWeight
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.isRefusalHalt
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.isTropicalACS
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.neuromorphicCouplingSound
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.nominalAdmissibleOscillator
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.nominalAdmissiblePeerOscillator
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.nominalRefusalOscillator
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.normalizedTropicalDistance
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.pairTickEnergyScaledPj
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.refusalCollapsesCoupling
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.refusal_collapse_gate_is_true
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.refusal_halt_collapses_coupling_to_zero
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.rescaleOscillator
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.rescaledNormalizedDistance
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.tropicalEnergyWithinBound
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.tropicalPhaseDistance
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.tropical_energy_bound_per_oscillator_tick
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.tropical_energy_bound_per_pair_tick
+#print axioms Kuramoto.Kuramoto.NeuromorphicCoupling.tropical_rescaling_invariance

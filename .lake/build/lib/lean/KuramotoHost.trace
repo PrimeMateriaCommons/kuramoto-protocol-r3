@@ -11,7 +11,7 @@
   "c": "9ab0caba9934823b.c"},
  "log":
  [{"message":
-   ".> LEAN_PATH=/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/.lake/build/lib/lean /home/multiplic/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/KuramotoHost.lean -o /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/.lake/build/lib/lean/KuramotoHost.olean -i /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/.lake/build/lib/lean/KuramotoHost.ilean -c /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/.lake/build/ir/KuramotoHost.c --setup /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/.lake/build/ir/KuramotoHost.setup.json --json",
+   ".> LEAN_PATH=/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/.lake/build/lib/lean /home/multiplic/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/KuramotoHost.lean -o /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/.lake/build/lib/lean/KuramotoHost.olean -i /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/.lake/build/lib/lean/KuramotoHost.ilean -c /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/.lake/build/ir/KuramotoHost.c --setup /run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/.lake/build/ir/KuramotoHost.setup.json --json",
    "level": "trace"}],
  "inputs":
  [["KuramotoHost:deps",
@@ -26,7 +26,7 @@
       ["module plugins", "00000000000006bb"]]]]],
   ["Lean 4.32.2, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c",
    "7508232886a2752a"],
-  ["/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-lexlean/KuramotoHost.lean",
+  ["/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3/KuramotoHost.lean",
    "a6272d12b75e71fb"],
   ["options", "00000000000006bb"],
   ["isModule: true", "760fcc16989f4b9b"],

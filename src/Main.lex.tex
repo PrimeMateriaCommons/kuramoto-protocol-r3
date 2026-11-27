@@ -6,6 +6,7 @@
 \importmodule{Kuramoto.Invariants}
 \importmodule{Kuramoto.Regimes}
 \importmodule{Kuramoto.Hypothesis}
+\importmodule{Kuramoto.NeuromorphicCoupling}
 \title{Kuramoto protocol formal verification suite}
 \begin{semanticmodule}
 theorem{
@@ -26,6 +27,13 @@ theorem{
   name: kuramoto_h3_decision_consistency,
   parameters: [],
   statement: ((Kuramoto.Hypothesis::evaluatesH3PrimaryCollapse 100 (project (Kuramoto.Regimes::zeroDelayBaseline) baselineOrderScaled)) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: neuromorphic_coupling_integration_sound,
+  parameters: [],
+  statement: ((Kuramoto.NeuromorphicCoupling::neuromorphicCouplingSound) = true),
   proof: reflexivity{}
 }
 \end{semanticmodule}

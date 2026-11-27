@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{computePi}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(p : Kuramoto.Kuramoto.Parameters.KuramotoParameters)}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(LexLeanRuntime.quotient ((LexLeanRuntime.multiply ((p).couplingK) ((p).delayTauMs) : Nat)) (1000) (0) : Nat)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{computeThetaTau}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(p : Kuramoto.Kuramoto.Parameters.KuramotoParameters)}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(LexLeanRuntime.quotient ((LexLeanRuntime.multiply (Kuramoto.Kuramoto.Parameters.meanFrequency (p)) ((p).delayTauMs) : Nat)) (1000) (0) : Nat)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{computeNormalizedDetuning}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Parameters: \texttt{(p : Kuramoto.Kuramoto.Parameters.KuramotoParameters)}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(LexLeanRuntime.quotient ((LexLeanRuntime.multiply (1000) (Kuramoto.Kuramoto.Parameters.frequencyDetuning (p)) : Nat)) ((p).couplingK) (0) : Nat)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{pi\_point1\_value}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(computePi (Kuramoto.Kuramoto.Parameters.defaultPoint1Params) = 100)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{pi\_point2\_value}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(computePi (Kuramoto.Kuramoto.Parameters.defaultPoint2Params) = 300)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{pi\_point3\_value}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(computePi (Kuramoto.Kuramoto.Parameters.defaultPoint3Params) = 500)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{theta\_point1\_value}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(computeThetaTau (Kuramoto.Kuramoto.Parameters.defaultPoint1Params) = 510)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{theta\_point2\_value}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(computeThetaTau (Kuramoto.Kuramoto.Parameters.defaultPoint2Params) = 1530)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{detuning\_normalized\_nominal}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(computeNormalizedDetuning (Kuramoto.Kuramoto.Parameters.defaultPoint1Params) = 200)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{fixed\_ratio\_theta\_over\_pi}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{((LexLeanRuntime.multiply (10) (computeThetaTau (Kuramoto.Kuramoto.Parameters.defaultPoint1Params)) : Nat) = (LexLeanRuntime.multiply (51) (computePi (Kuramoto.Kuramoto.Parameters.defaultPoint1Params)) : Nat))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

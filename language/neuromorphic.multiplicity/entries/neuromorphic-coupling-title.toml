@@ -1,0 +1,16 @@
+spec = "lexlean/entry/1"
+id = "neuromorphic-coupling-title"
+category = "label-word"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "defined"
+value = "(const lexlean.std.nat::nat)"
+
+[[form]]
+id = "neuromorphic-coupling-title"
+channel = "text"
+surface = "Neuromorphic-coupled Kuramoto oscillator invariants"
+canonical_source = true
+features = ["sentence-case", "singular"]

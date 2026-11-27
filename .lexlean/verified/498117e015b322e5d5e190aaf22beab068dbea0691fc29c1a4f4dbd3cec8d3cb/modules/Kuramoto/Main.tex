@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{kuramoto\_integration\_sound}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{((Kuramoto.Kuramoto.Parameters.isDelayQuantized (Kuramoto.Kuramoto.Parameters.defaultPoint1Params) \&\& ((Nat.beq (Kuramoto.Kuramoto.Invariants.computePi (Kuramoto.Kuramoto.Parameters.defaultPoint1Params)) (100)) \&\& (Nat.beq (Kuramoto.Kuramoto.Invariants.computeThetaTau (Kuramoto.Kuramoto.Parameters.defaultPoint1Params)) (510)))) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{kuramoto\_hypothesis\_bracket\_coherent}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(((Nat.beq (Kuramoto.Kuramoto.Invariants.computePi (Kuramoto.Kuramoto.Parameters.defaultPoint2Params)) (300)) \&\& (Nat.beq (Kuramoto.Kuramoto.Invariants.computePi (Kuramoto.Kuramoto.Parameters.defaultPoint3Params)) (500))) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{kuramoto\_h3\_decision\_consistency}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(Kuramoto.Kuramoto.Hypothesis.evaluatesH3PrimaryCollapse (100) ((Kuramoto.Kuramoto.Regimes.zeroDelayBaseline).baselineOrderScaled) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{neuromorphic\_coupling\_integration\_sound}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(Kuramoto.Kuramoto.NeuromorphicCoupling.neuromorphicCouplingSound = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

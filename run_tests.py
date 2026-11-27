@@ -148,7 +148,8 @@ def generate_reports(data):
         ("Kuramoto.Invariants", "src/Kuramoto/Invariants.lex.tex", "Dimensionless groups $\\Pi_1=0.10, \\Pi_2=0.30, \\Pi_3=0.50$, $\\Theta_\\tau$, detuning $\\Delta=0.20$, fixed ratio $\\Theta_\\tau/\\Pi = 5.10$", "✅ PASS"),
         ("Kuramoto.Regimes", "src/Kuramoto/Regimes.lex.tex", "Inductive `PhaseRegime`, stationary baselines $R_{\\text{exact}} \\approx 0.995$, $2/\\pi \\approx 0.637$, threshold classification ($A_{\\text{in}} \\ge 0.85$, $A_{\\text{out}} \\le 0.15$)", "✅ PASS"),
         ("Kuramoto.Hypothesis", "src/Kuramoto/Hypothesis.lex.tex", "Pre-registration uniform grid $\\Delta\\Pi \\le 0.20$, primary collapse criteria, MDE statistical gate, paired resolvability, critical bracket $\\Pi_c \\in [0.30, 0.50]$", "✅ PASS"),
-        ("Main", "src/Main.lex.tex", "Integration soundness, end-to-end grid coherence, zero-delay locked baseline verification, decision consistency", "✅ PASS"),
+        ("Kuramoto.NeuromorphicCoupling", "src/Kuramoto/NeuromorphicCoupling.lex.tex", "INV-NKM-01 refusal-halt zero coupling, INV-NKM-02 tropical energy bound (0.10 pJ/tick), INV-NKM-03 tropical normalization rescaling invariance", "✅ PASS"),
+        ("Main", "src/Main.lex.tex", "Integration soundness, end-to-end grid coherence, zero-delay locked baseline verification, decision consistency, neuromorphic coupling cross-reference", "✅ PASS"),
         ("Foundation.Arch", "src/Foundation/Arch.lex.tex", "ISO-42010 Architecture description model & component topology", "✅ PASS"),
         ("Foundation.Qual", "src/Foundation/Qual.lex.tex", "ISO-25010 Quality characteristics & verification metrics", "✅ PASS"),
         ("Foundation.Sec", "src/Foundation/Sec.lex.tex", "ISO-27005/ISO-27034 Security risk, threats, & controls", "✅ PASS"),
@@ -295,7 +296,7 @@ def main():
     # TS-04: LexLean Semantic IR AST & Module Type Check
     print(f"\n{Colors.BOLD}[4/9] Suite TS-04: Semantic IR AST & Module Type Check{Colors.RESET}")
     res_check = run_cmd("lexlean check")
-    ts04_pass = (res_check["exit_code"] == 0 and "checked 8 modules" in res_check["stdout"])
+    ts04_pass = (res_check["exit_code"] == 0 and "checked 9 modules" in res_check["stdout"])
     source_hash_match = re.search(r"source ([a-f0-9]{64})", res_check["stdout"])
     semantic_hash_match = re.search(r"semantic ([a-f0-9]{64})", res_check["stdout"])
     results["lexlean"]["check"] = {
@@ -312,7 +313,7 @@ def main():
         "status": "PASS" if ts04_pass else "FAIL",
         "duration": res_check["duration"],
     })
-    print(f"  Modules Checked: 8 / 8")
+    print(f"  Modules Checked: 9 / 9")
     print(f"  Source Hash: {results['lexlean']['check']['source_hash']}")
     print(f"  Semantic Hash: {results['lexlean']['check']['semantic_hash']}")
     print(f"  Status: {'✅ PASS' if ts04_pass else '❌ FAIL'} ({res_check['duration']:.3f}s)")
@@ -320,13 +321,13 @@ def main():
     # TS-05: Lean 4 Kernel Formal Verification & Attestation
     print(f"\n{Colors.BOLD}[5/9] Suite TS-05: Lean 4 Kernel Formal Verification & Attestation{Colors.RESET}")
     res_verify = run_cmd("lexlean verify")
-    ts05_pass = (res_verify["exit_code"] == 0 and "verified 8 modules" in res_verify["stdout"])
+    ts05_pass = (res_verify["exit_code"] == 0 and "verified 9 modules" in res_verify["stdout"])
     attestation_match = re.search(r"attestation ([a-f0-9]{64})", res_verify["stdout"])
     attestation_digest = attestation_match.group(1) if attestation_match else "UNKNOWN"
     results["lexlean"]["verify"] = {
         "status": ts05_pass,
         "stdout": res_verify["stdout"].strip(),
-        "modules_verified": 8 if ts05_pass else 0,
+        "modules_verified": 9 if ts05_pass else 0,
         "attestation": attestation_digest,
         "duration": res_verify["duration"],
     }
@@ -337,7 +338,7 @@ def main():
         "status": "PASS" if ts05_pass else "FAIL",
         "duration": res_verify["duration"],
     })
-    print(f"  Modules Verified: {results['lexlean']['verify']['modules_verified']} / 8")
+    print(f"  Modules Verified: {results['lexlean']['verify']['modules_verified']} / 9")
     print(f"  Attestation: {attestation_digest}")
     print(f"  Status: {'✅ PASS' if ts05_pass else '❌ FAIL'} ({res_verify['duration']:.3f}s)")
 
@@ -349,12 +350,15 @@ def main():
         BASE_DIR / "src/Kuramoto/Invariants.lex.tex",
         BASE_DIR / "src/Kuramoto/Regimes.lex.tex",
         BASE_DIR / "src/Kuramoto/Hypothesis.lex.tex",
+        BASE_DIR / "src/Kuramoto/NeuromorphicCoupling.lex.tex",
         BASE_DIR / "src/Main.lex.tex",
+        BASE_DIR / "proof/NeuromorphicKuramotoInvariants.lean",
     ]
     all_theorems = []
     for sf in source_files:
         text = sf.read_text(encoding="utf-8")
         thms = re.findall(r"name:\s*([a-zA-Z0-9_]+),", text)
+        thms.extend(re.findall(r"\btheorem\s+([a-zA-Z0-9_]+)", text))
         all_theorems.extend(thms)
 
     expected_theorems = {
@@ -386,6 +390,23 @@ def main():
         "kuramoto_integration_sound",
         "kuramoto_hypothesis_bracket_coherent",
         "kuramoto_h3_decision_consistency",
+        "refusal_halt_collapses_coupling_to_zero",
+        "admissible_coupling_is_positive",
+        "tropical_energy_bound_per_oscillator_tick",
+        "tropical_energy_bound_per_pair_tick",
+        "tropical_rescaling_invariance",
+        "refusal_collapse_gate_is_true",
+        "admissible_gate_is_false",
+        "neuromorphic_coupling_integration_sound",
+        "inv_nkm_01_refusal_halt_zero_coupling",
+        "refusal_state_characterization",
+        "inv_nkm_02_tick_energy_bound",
+        "inv_nkm_02_total_energy_bound",
+        "inv_nkm_03_phase_distance_rescaling",
+        "inv_nkm_03_normalized_distance_rescaling",
+        "admissibleOscillator_rescale",
+        "inv_nkm_03_coupling_rescaling_invariance",
+        "tropical_add_idempotent",
     }
     found_theorems = set(all_theorems).intersection(expected_theorems)
     ts06_pass = (len(found_theorems) == len(expected_theorems))
@@ -398,7 +419,7 @@ def main():
     results["suites"].append({
         "id": "TS-06",
         "name": "Formal Mathematical Invariants & Regime Matrix Audit",
-        "target": "All 28 Formal Invariants & Theorems across 5 Modules",
+        "target": "All 45 Formal Invariants & Theorems across 7 Modules",
         "status": "PASS" if ts06_pass else "FAIL",
         "duration": audit_duration,
     })

@@ -1,7 +1,7 @@
 spec = "lexlean/lock/2"
 language = "1.2"
 compiler_semantics = "4b3ed2378d6c43bb32a41d466cf140337e8b1cedc5e1f345aaf3395f488f63a9"
-project_config_sha256 = "3c6698562842a63ebe5bd0f39e723991fe3bab40905c3b56cb1cc56e4f45482a"
+project_config_sha256 = "b7903664bcfec36f2dffc3a860ddc1bed982f0badf592fb58d46af69cb5d043f"
 lean_toolchain = "leanprover/lean4:v4.32.2"
 
 [[workspace_file]]
@@ -10,7 +10,7 @@ sha256 = "5482190517e8d99172da5a35647c8d69de3d7a4c3600059b53898e3d285d6eab"
 
 [[workspace_file]]
 path = "lakefile.toml"
-sha256 = "e9fb9968d61664939e77c655a4c82c9447550a181997e496d2c20168b04b549b"
+sha256 = "43a9d33cee6547d823ad4352f1ce1cdbf4b01980429a5ea26cfa7780eb620206"
 
 [[workspace_file]]
 path = "lean-toolchain"
@@ -55,6 +55,16 @@ revision = "compiler-semantics"
 tree_sha256 = "e0db021e01b91d651c43921d66f6b0023c8efbf17cac2ec53192ce5305e4e1ac"
 manifest_sha256 = "6fb446b39e3c1c18a5f10cfa1f7aa2bd431837719eb0eb7489aadf452c9420a7"
 imports = ["lexlean.core@1.2.0", "lexlean.std.bool@1.2.0"]
+
+[[package]]
+id = "neuromorphic.multiplicity"
+version = "1.0.0"
+kind = "path"
+source = "language/neuromorphic.multiplicity"
+revision = "none"
+tree_sha256 = "0e6fa10ec56890eaf20821df7ff3b5469e96fae754f962c3d17e702e8558f6de"
+manifest_sha256 = "a6ddae9d596d3327fec4740f8697a90cfc34f7eadb811eddf575b13343e5f01d"
+imports = ["lexlean.core@1.2.0", "lexlean.std.bool@1.2.0", "lexlean.std.nat@1.2.0"]
 
 [[package]]
 id = "prism.arch"
